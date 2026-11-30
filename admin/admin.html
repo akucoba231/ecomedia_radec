@@ -1598,7 +1598,15 @@
     </p>
 
     <div class="form-group" style="text-align: left; margin-bottom: 10px;">
-      <input type="password" id="guruAccessCodeInput" class="eco-input" placeholder="Masukkan kode akses guru..." autocomplete="current-password" style="width: 100%; box-sizing: border-box;">
+      <div id="guruAccessInputWrap" class="guru-access-input-wrap">
+        <input type="password" id="guruAccessCodeInput" class="eco-input" placeholder="Masukkan kode akses guru..." autocomplete="current-password">
+        <button type="button" id="btnToggleGuruAccessCode" class="guru-access-toggle-btn" onclick="toggleGuruAccessCodeVisibility()" aria-label="Lihat kode akses" aria-pressed="false" title="Lihat kode akses">
+          <svg id="guruAccessEyeIcon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div id="guruAccessFeedback" class="guru-access-feedback" role="status" aria-live="polite" style="display: none;"></div>
