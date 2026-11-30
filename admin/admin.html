@@ -82,12 +82,12 @@
       </div>
       
       <div class="form-group">
-        <label for="guruClass">Kelas yang Diampu</label>
+        <label for="guruClass">Kelas yang Diampu <em>*</em></label>
         <input type="text" id="guruClass" class="eco-input" placeholder="Contoh: 5-A (pisahkan dengan strip)">
       </div>
 
       <div class="form-group">
-        <label for="guruSchool">Asal Sekolah</label>
+        <label for="guruSchool">Asal Sekolah <em>*</em></label>
         <input type="text" id="guruSchool" class="eco-input" placeholder="Contoh: SDN 1 Pidie">
       </div>
 
@@ -531,9 +531,23 @@
             </div>
           </div>
 
-          <!-- 2 Bagian Utama per Materi: Atas = Pertanyaan Siswa, Bawah = Ide Kreatif Siswa (+ Tantangan opsional) -->
+          <!-- 2 Bagian Utama per Materi: Waktu Baca, Pertanyaan Siswa, Ide Kreatif Siswa (+ Tantangan opsional) -->
           <div class="read-detail-grid">
             
+            <!-- BLOK WAKTU BACA SISWA (TABEL 'tahap_read') -->
+            <div id="readWaktuBacaCard" class="admin-card read-block-card">
+              <div class="read-block-header">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span class="badge badge-blue" style="margin: 0;">⏱️ Waktu Baca</span>
+                  <h4 style="margin: 0; font-family: 'Sora', sans-serif; font-size: 1.05rem; color: var(--text);">Rincian Waktu Baca Siswa</h4>
+                </div>
+                <span id="readWaktuBacaStatusBadge" class="absen-badge" style="background: #F1F5F9; color: #475569; border-color: #CBD5E1;">Memuat...</span>
+              </div>
+              <div id="readWaktuBacaContent" style="margin-top: 14px;">
+                <!-- Diisi secara dinamis -->
+              </div>
+            </div>
+
             <!-- BAGIAN ATAS: DAFTAR PERTANYAAN SISWA -->
             <div class="admin-card read-block-card">
               <div class="read-block-header">
@@ -648,7 +662,7 @@
                 <p id="answerDetailStudentMeta" style="margin: 4px 0 0; font-size: 0.88rem; color: var(--text3);">Kelas • Sekolah</p>
               </div>
               <div class="answer-detail-actions">
-                <button type="button" id="btnEvaluateAnswerNlp" class="create-download-btn nlp" onclick="evaluateCurrentAnswerWithNlp()" title="Nilai otomatis jawaban siswa pada materi ini dengan AI NLP (USE)">🤖 Nilai Jawaban Siswa</button>
+                <button type="button" id="btnEvaluateAnswerNlp" class="create-download-btn nlp" onclick="evaluateCurrentAnswerWithNlp()" title="Nilai otomatis jawaban siswa pada materi ini dengan AI NLP (Multilingual MiniLM)">🤖 Nilai Jawaban Siswa</button>
                 <button type="button" id="btnNlpRubricInfo" class="create-download-btn info" onclick="openNlpRubricModal()" title="Lihat keterangan arti 4 nilai NLP">ℹ️ Keterangan Nilai</button>
                 <button type="button" id="btnDownloadAnswerPdf" class="create-download-btn pdf" onclick="downloadAnswerCurrentMateriPdf()" title="Unduh PDF Jawaban Materi Terpilih">📄 Unduh PDF</button>
               </div>
@@ -1524,7 +1538,7 @@
       </div>
     </div>
     <p class="eco-modal-desc" style="margin-bottom: 14px;">
-      Penilaian dilakukan di browser menggunakan model <strong>Universal Sentence Encoder (USE)</strong> terhadap kunci jawaban ideal dan kata kunci tiap soal. Soal yang belum dijawab siswa dilewati otomatis.
+      Penilaian dilakukan di browser menggunakan model <strong>Multilingual MiniLM (paraphrase-multilingual-MiniLM-L12-v2)</strong> terhadap kunci jawaban ideal dan kata kunci tiap soal. Soal yang belum dijawab siswa dilewati otomatis.
     </p>
 
     <div id="nlpRubricList" class="nlp-rubric-list">
@@ -1540,6 +1554,65 @@
 </div>
 
 
+
+<!-- ══════════ MODAL KONFIRMASI KODE AKSES GURU ══════════ -->
+<div id="guruAccessModal" class="eco-overlay-backdrop" aria-hidden="true" style="display: none;" onclick="handleGuruAccessBackdropClick(event)">
+  <div class="eco-overlay-modal" role="dialog" aria-modal="true" aria-labelledby="guruAccessTitle">
+    <div class="eco-mascot-wrapper">
+      <svg class="eco-mascot-svg" viewBox="0 0 160 160" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="guruAccessEarthGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#56CCF2"/>
+            <stop offset="100%" stop-color="#2D9CDB"/>
+          </linearGradient>
+          <linearGradient id="guruAccessLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6FCF97"/>
+            <stop offset="100%" stop-color="#27AE60"/>
+          </linearGradient>
+          <linearGradient id="guruAccessBlushGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFB4C2" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#FF8A9E" stop-opacity="0.6"/>
+          </linearGradient>
+        </defs>
+        <g class="mascot-sprout">
+          <path d="M80,38 C80,24 94,14 104,18 C104,30 92,38 80,38 Z" fill="url(#guruAccessLeafGrad)"/>
+          <path d="M80,38 C75,26 62,20 54,26 C54,37 68,40 80,38 Z" fill="url(#guruAccessLeafGrad)"/>
+          <path d="M80,48 C80,36 80,34 80,34" stroke="#219653" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <circle cx="80" cy="95" r="52" fill="url(#guruAccessEarthGrad)"/>
+        <path d="M42,82 C46,72 58,74 62,80 C66,86 58,96 50,98 C42,100 38,90 42,82 Z" fill="#6FCF97" opacity="0.95"/>
+        <path d="M98,68 C110,66 122,76 120,88 C118,94 108,98 102,92 C96,86 92,72 98,68 Z" fill="#6FCF97" opacity="0.95"/>
+        <ellipse cx="56" cy="104" rx="8" ry="4.5" fill="url(#guruAccessBlushGrad)"/>
+        <ellipse cx="104" cy="104" rx="8" ry="4.5" fill="url(#guruAccessBlushGrad)"/>
+        <circle cx="64" cy="94" r="6" fill="#1C382B"/>
+        <circle cx="66" cy="92" r="2.2" fill="#FFFFFF"/>
+        <circle cx="96" cy="94" r="6" fill="#1C382B"/>
+        <circle cx="98" cy="92" r="2.2" fill="#FFFFFF"/>
+        <path d="M72,103 Q80,113 88,103" fill="none" stroke="#1C382B" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <h3 id="guruAccessTitle" class="eco-overlay-title">Konfirmasi Guru</h3>
+    <p id="guruAccessSubtitle" class="eco-overlay-sub" style="margin: 6px 0 16px; font-size: 0.92rem; color: #2D4A35;">
+      Masukan kode akses guru
+    </p>
+
+    <div class="form-group" style="text-align: left; margin-bottom: 10px;">
+      <input type="password" id="guruAccessCodeInput" class="eco-input" placeholder="Masukkan kode akses guru..." autocomplete="current-password" style="width: 100%; box-sizing: border-box;">
+    </div>
+
+    <div id="guruAccessFeedback" class="guru-access-feedback" role="status" aria-live="polite" style="display: none;"></div>
+
+    <div class="eco-modal-button-group" style="flex-direction: column; gap: 10px; margin-top: 14px;">
+      <button type="button" id="btnVerifyGuruAccess" class="eco-btn-primary" onclick="verifyGuruAccessCode()" style="width: 100%; padding: 13px; font-size: 0.92rem;">
+        ✓ Verifikasi &amp; Masuk
+      </button>
+      <button type="button" id="btnCancelGuruAccess" class="eco-btn-secondary" onclick="closeGuruAccessModal()" style="width: 100%; padding: 12px; font-size: 0.88rem;">
+        Batal
+      </button>
+    </div>
+  </div>
+</div>
 
 <!-- ══════════ MODAL KONFIRMASI MENUJU HALAMAN SISWA ══════════ -->
 <div id="confirmStudentPageModal" class="eco-overlay-backdrop" aria-hidden="true" style="display: none;" onclick="handleConfirmStudentBackdropClick(event)">
