@@ -3465,3 +3465,67 @@ body {
     margin-left: 0;
   }
 }
+
+/* Feedback Callback Verifikasi Kode Akses Guru */
+.guru-access-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.4;
+  border: 1px solid transparent;
+}
+
+.guru-access-feedback.is-success {
+  background: #DCFCE7;
+  border-color: #86EFAC;
+  color: #166534;
+}
+
+.guru-access-feedback.is-error {
+  background: #FEE2E2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+
+/* Rincian Waktu Baca Siswa (READ) */
+.read-time-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.read-time-item {
+  background: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.read-time-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #0369A1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.read-time-value {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0C4A6E;
+  font-family: 'Sora', sans-serif;
+}
+
+@media (max-width: 720px) {
+  .read-time-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
