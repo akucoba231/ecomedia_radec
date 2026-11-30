@@ -19,7 +19,7 @@
 
   // Konfigurasi Dasar
   // Catatan: Jika ada typo 'https://https://', otomatis dibersihkan menjadi protokol valid tunggal.
-  const RAW_BASE_URL = 'https://ecomedia.pjokserver.my.id/public/api';
+  const RAW_BASE_URL = 'https://ecomediaradec.my.id/public/api'; //'https://ecomedia.pjokserver.my.id/public/api';
   const CLEAN_BASE_URL = RAW_BASE_URL.replace(/^(https?:\/\/)+/i, 'https://').replace(/\/+$/, '');
 
   const CONFIG = {
