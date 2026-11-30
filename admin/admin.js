@@ -312,6 +312,35 @@ function setGuruAccessFeedback(isSuccess, message) {
   fbEl.style.display = 'flex';
 }
 
+function setGuruAccessPasswordVisibility(isVisible) {
+  const codeInput = document.getElementById('guruAccessCodeInput');
+  const toggleBtn = document.getElementById('btnToggleGuruAccessCode');
+  const iconEl = document.getElementById('guruAccessEyeIcon');
+
+  if (codeInput) {
+    codeInput.type = isVisible ? 'text' : 'password';
+  }
+  if (toggleBtn) {
+    const label = isVisible ? 'Sembunyikan kode akses' : 'Lihat kode akses';
+    toggleBtn.setAttribute('aria-pressed', isVisible ? 'true' : 'false');
+    toggleBtn.setAttribute('aria-label', label);
+    toggleBtn.setAttribute('title', label);
+  }
+  if (iconEl) {
+    iconEl.innerHTML = isVisible
+      ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+      : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+  }
+}
+
+function toggleGuruAccessCodeVisibility() {
+  const codeInput = document.getElementById('guruAccessCodeInput');
+  if (!codeInput) return;
+  const shouldShow = codeInput.type === 'password';
+  setGuruAccessPasswordVisibility(shouldShow);
+  codeInput.focus();
+}
+
 function openGuruAccessModal(pendingCreds) {
   _pendingAdminLoginCreds = pendingCreds || null;
   if (_guruAccessVerifyTimer) {
@@ -325,6 +354,7 @@ function openGuruAccessModal(pendingCreds) {
   const btnCancel = document.getElementById('btnCancelGuruAccess');
 
   if (codeInput) codeInput.value = '';
+  setGuruAccessPasswordVisibility(false);
   if (btnVerify) btnVerify.disabled = false;
   if (btnCancel) btnCancel.disabled = false;
   setGuruAccessFeedback(false, '');
@@ -364,25 +394,28 @@ function handleGuruAccessBackdropClick(e) {
 
 function verifyGuruAccessCode() {
   const codeInput = document.getElementById('guruAccessCodeInput');
+  const inputWrap = document.getElementById('guruAccessInputWrap') || codeInput;
   const btnVerify = document.getElementById('btnVerifyGuruAccess');
   const btnCancel = document.getElementById('btnCancelGuruAccess');
   const rawCode = codeInput ? codeInput.value : '';
 
   if (!rawCode) {
     setGuruAccessFeedback(false, '✕ Mohon masukkan kode akses guru terlebih dahulu.');
-    if (codeInput) {
-      codeInput.classList.add('efek-shake');
-      setTimeout(() => codeInput.classList.remove('efek-shake'), 400);
-      codeInput.focus();
+    if (inputWrap) {
+      inputWrap.classList.add('efek-shake');
+      setTimeout(() => inputWrap.classList.remove('efek-shake'), 400);
     }
+    if (codeInput) codeInput.focus();
     return;
   }
 
   if (rawCode !== ADMIN_ACCESS_CODE) {
     setGuruAccessFeedback(false, '✕ Kode akses salah. Silakan coba lagi.');
+    if (inputWrap) {
+      inputWrap.classList.add('efek-shake');
+      setTimeout(() => inputWrap.classList.remove('efek-shake'), 400);
+    }
     if (codeInput) {
-      codeInput.classList.add('efek-shake');
-      setTimeout(() => codeInput.classList.remove('efek-shake'), 400);
       codeInput.focus();
       if (typeof codeInput.select === 'function') codeInput.select();
     }
@@ -407,6 +440,7 @@ window.openGuruAccessModal = openGuruAccessModal;
 window.closeGuruAccessModal = closeGuruAccessModal;
 window.handleGuruAccessBackdropClick = handleGuruAccessBackdropClick;
 window.verifyGuruAccessCode = verifyGuruAccessCode;
+window.toggleGuruAccessCodeVisibility = toggleGuruAccessCodeVisibility;
 
 async function doAdminLogin() {
   const nameInput = document.getElementById('guruName');
