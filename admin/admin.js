@@ -4,6 +4,9 @@
 const KEY_GURU = 'ecoAdminData';
 const KEY_GURU_ID = 'ecoAdminIdGuru';
 
+// 🔑 KUNCI AKSES HALAMAN GURU (ubah nilai string ini jika ingin mengganti kode masuk admin)
+const ADMIN_ACCESS_CODE = 'ecomedia#1234';
+
 /**
  * Sanitasi input kelas dengan deteksi cerdas (Regex & Angka Romawi/Desimal)
  * Mengatasi variasi input: "5A", "VA", "5-A", "V-A", "V - A", "Kelas 5A", "IVB", dll.
@@ -74,10 +77,51 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('guruSchool').value = savedData.sekolah || '';
   }
   
-  // Aktifkan enter untuk login
-  const guruNameEl = document.getElementById('guruName');
-  if (guruNameEl) {
-    guruNameEl.addEventListener('keydown', e => { if (e.key === 'Enter') doAdminLogin(); });
+  // Aktifkan tombol Enter di form login maupun saat layar login aktif (selama overlay/modal tidak terbuka)
+  ['guruName', 'guruClass', 'guruSchool'].forEach(id => {
+    const inputEl = document.getElementById(id);
+    if (inputEl) {
+      inputEl.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          doAdminLogin();
+        }
+      });
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.defaultPrevented) return;
+    const loginSection = document.getElementById('adminLogin');
+    if (!loginSection || getComputedStyle(loginSection).display === 'none') return;
+
+    const overlayEl = document.getElementById('adminOverlay');
+    const confirmClassEl = document.getElementById('confirmClassModal');
+    const accessModalEl = document.getElementById('guruAccessModal');
+    if (
+      (overlayEl && overlayEl.classList.contains('show')) ||
+      (confirmClassEl && confirmClassEl.classList.contains('show')) ||
+      (accessModalEl && accessModalEl.classList.contains('show'))
+    ) {
+      return;
+    }
+
+    const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+    if (activeTag === 'button' || activeTag === 'a') return;
+
+    e.preventDefault();
+    doAdminLogin();
+  });
+
+  // Tekan Enter pada input kode akses guru langsung menjalankan verifikasi
+  const guruAccessInputEl = document.getElementById('guruAccessCodeInput');
+  if (guruAccessInputEl) {
+    guruAccessInputEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        verifyGuruAccessCode();
+      }
+    });
   }
 
   // Sanitasi otomatis input kelas saat mengetik / keluar dari input
@@ -251,6 +295,119 @@ window.showError = showError;
 window.hideOverlay = hideOverlay;
 window.hideLoading = hideOverlay;
 
+let _pendingAdminLoginCreds = null;
+let _guruAccessVerifyTimer = null;
+
+function setGuruAccessFeedback(isSuccess, message) {
+  const fbEl = document.getElementById('guruAccessFeedback');
+  if (!fbEl) return;
+  if (!message) {
+    fbEl.style.display = 'none';
+    fbEl.textContent = '';
+    fbEl.className = 'guru-access-feedback';
+    return;
+  }
+  fbEl.className = `guru-access-feedback ${isSuccess ? 'is-success' : 'is-error'}`;
+  fbEl.textContent = message;
+  fbEl.style.display = 'flex';
+}
+
+function openGuruAccessModal(pendingCreds) {
+  _pendingAdminLoginCreds = pendingCreds || null;
+  if (_guruAccessVerifyTimer) {
+    clearTimeout(_guruAccessVerifyTimer);
+    _guruAccessVerifyTimer = null;
+  }
+
+  const modal = document.getElementById('guruAccessModal');
+  const codeInput = document.getElementById('guruAccessCodeInput');
+  const btnVerify = document.getElementById('btnVerifyGuruAccess');
+  const btnCancel = document.getElementById('btnCancelGuruAccess');
+
+  if (codeInput) codeInput.value = '';
+  if (btnVerify) btnVerify.disabled = false;
+  if (btnCancel) btnCancel.disabled = false;
+  setGuruAccessFeedback(false, '');
+
+  if (!modal) return;
+  modal.style.display = 'flex';
+  void modal.offsetHeight;
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden', 'false');
+
+  setTimeout(() => {
+    if (codeInput) codeInput.focus();
+  }, 60);
+}
+
+function closeGuruAccessModal() {
+  if (_guruAccessVerifyTimer) {
+    clearTimeout(_guruAccessVerifyTimer);
+    _guruAccessVerifyTimer = null;
+  }
+  const modal = document.getElementById('guruAccessModal');
+  if (!modal) return;
+  modal.classList.remove('show');
+  modal.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    if (!modal.classList.contains('show')) {
+      modal.style.display = 'none';
+    }
+  }, 260);
+}
+
+function handleGuruAccessBackdropClick(e) {
+  if (e && e.target && e.target.id === 'guruAccessModal') {
+    closeGuruAccessModal();
+  }
+}
+
+function verifyGuruAccessCode() {
+  const codeInput = document.getElementById('guruAccessCodeInput');
+  const btnVerify = document.getElementById('btnVerifyGuruAccess');
+  const btnCancel = document.getElementById('btnCancelGuruAccess');
+  const rawCode = codeInput ? codeInput.value : '';
+
+  if (!rawCode) {
+    setGuruAccessFeedback(false, '✕ Mohon masukkan kode akses guru terlebih dahulu.');
+    if (codeInput) {
+      codeInput.classList.add('efek-shake');
+      setTimeout(() => codeInput.classList.remove('efek-shake'), 400);
+      codeInput.focus();
+    }
+    return;
+  }
+
+  if (rawCode !== ADMIN_ACCESS_CODE) {
+    setGuruAccessFeedback(false, '✕ Kode akses salah. Silakan coba lagi.');
+    if (codeInput) {
+      codeInput.classList.add('efek-shake');
+      setTimeout(() => codeInput.classList.remove('efek-shake'), 400);
+      codeInput.focus();
+      if (typeof codeInput.select === 'function') codeInput.select();
+    }
+    return;
+  }
+
+  setGuruAccessFeedback(true, '✓ Kode akses benar! Memproses login...');
+  if (btnVerify) btnVerify.disabled = true;
+  if (btnCancel) btnCancel.disabled = true;
+
+  const creds = _pendingAdminLoginCreds;
+  _guruAccessVerifyTimer = setTimeout(() => {
+    _guruAccessVerifyTimer = null;
+    closeGuruAccessModal();
+    if (creds) {
+      executeAdminLogin(creds);
+    }
+  }, 600);
+}
+
+window.openGuruAccessModal = openGuruAccessModal;
+window.closeGuruAccessModal = closeGuruAccessModal;
+window.handleGuruAccessBackdropClick = handleGuruAccessBackdropClick;
+window.verifyGuruAccessCode = verifyGuruAccessCode;
+
 async function doAdminLogin() {
   const nameInput = document.getElementById('guruName');
   const classInput = document.getElementById('guruClass');
@@ -273,8 +430,29 @@ async function doAdminLogin() {
     return;
   }
 
+  if (!kelas) {
+    errorMsg.textContent = 'Mohon isi kelas yang diampu terlebih dahulu.';
+    classInput.classList.add('efek-shake');
+    setTimeout(() => classInput.classList.remove('efek-shake'), 400);
+    classInput.focus();
+    return;
+  }
+
+  if (!sekolah) {
+    errorMsg.textContent = 'Mohon isi asal sekolah terlebih dahulu.';
+    schoolInput.classList.add('efek-shake');
+    setTimeout(() => schoolInput.classList.remove('efek-shake'), 400);
+    schoolInput.focus();
+    return;
+  }
+
   errorMsg.textContent = '';
 
+  // Buka gerbang Konfirmasi Kode Akses Guru sebelum menjalankan logika login ke server
+  openGuruAccessModal({ nama, kelas, sekolah });
+}
+
+async function executeAdminLogin({ nama, kelas, sekolah }) {
   // 1. Tampilkan overlay proses belajar dengan maskot lucu
   showLoading('Data anda sedang diproses', 'Menghubungkan dan memverifikasi data guru ke server...');
 
@@ -351,6 +529,9 @@ async function completeLogin(guruData) {
     console.error('[completeLogin] Gagal memuat data siswa:', err);
   } finally {
     hideOverlay();
+    if (typeof scheduleAdminNlpBackgroundLoad === 'function') {
+      scheduleAdminNlpBackgroundLoad(350);
+    }
   }
 }
 
@@ -2117,7 +2298,7 @@ function renderReadSiswaTable(students, searchQuery = '') {
       const durasiText = (durEntry && durEntry.durasi) ? durEntry.durasi : '';
       const hasAnyData = qCount > 0 || ideCount > 0 || Boolean(durasiText);
 
-      if (!hasAnyData) return { count: 0, label: 'Belum menjawab' };
+      //if (!hasAnyData) return { count: 0, label: 'Belum menjawab' }; // DIUBAH MANUAL 29112026
 
       const durasiLabel = durasiText || '-';
       return {
@@ -2311,8 +2492,40 @@ function backToReadMateri() {
 }
 
 /**
- * Mengambil data pertanyaan, tantangan, dan ide kreatif siswa via API (WHERE id_siswa)
- * dan menampilkan rincian khusus materi yang dipilih (Atas: Pertanyaan, Bawah: Ide Kreatif)
+ * Mengonversi nilai timestamp (getTime() milidetik) menjadi format {d/m/Y H:i:s}.
+ * @param {string|number|null|undefined} tsVal
+ * @returns {string}
+ */
+function formatReadTimestamp(tsVal) {
+  if (tsVal === undefined || tsVal === null) return '-';
+  const str = String(tsVal).trim();
+  if (!str) return '-';
+
+  let dateObj = null;
+  if (/^\d+$/.test(str)) {
+    let num = Number(str);
+    if (!Number.isFinite(num) || num <= 0) return '-';
+    if (str.length <= 10) num *= 1000;
+    dateObj = new Date(num);
+  } else {
+    dateObj = new Date(str);
+  }
+
+  if (!dateObj || Number.isNaN(dateObj.getTime())) return '-';
+
+  const pad2 = n => String(n).padStart(2, '0');
+  const d = pad2(dateObj.getDate());
+  const m = pad2(dateObj.getMonth() + 1);
+  const Y = dateObj.getFullYear();
+  const H = pad2(dateObj.getHours());
+  const i = pad2(dateObj.getMinutes());
+  const s = pad2(dateObj.getSeconds());
+  return `${d}/${m}/${Y} ${H}:${i}:${s}`;
+}
+
+/**
+ * Mengambil data pertanyaan, tantangan, waktu baca (tahap_read), dan ide kreatif siswa via API (WHERE id_siswa)
+ * dan menampilkan rincian khusus materi yang dipilih
  * @param {string} idSiswa
  */
 async function viewDetailRead(idSiswa) {
@@ -2329,19 +2542,21 @@ async function viewDetailRead(idSiswa) {
     absen: '-'
   };
 
-  showLoading('Memuat Data Siswa...', `Mengambil pertanyaan & ide kreatif ${activeMateriLabel}...`);
+  showLoading('Memuat Data Siswa...', `Mengambil waktu baca, pertanyaan & ide kreatif ${activeMateriLabel}...`);
 
   try {
-    // 1. Ambil data dari tabel pertanyaan, tantangan, dan keterampilan_read secara paralel
-    const [pertanyaanRes, tantanganRes, keterampilanRes] = await Promise.allSettled([
+    // 1. Ambil data dari tabel pertanyaan, tantangan, keterampilan_read, dan tahap_read secara paralel
+    const [pertanyaanRes, tantanganRes, keterampilanRes, tahapReadRes] = await Promise.allSettled([
       EcoApi.getWhere('pertanyaan', { id_siswa: idSiswa }),
       EcoApi.getWhere('tantangan', { id_siswa: idSiswa }),
-      EcoApi.getWhere('keterampilan_read', { id_siswa: idSiswa })
+      EcoApi.getWhere('keterampilan_read', { id_siswa: idSiswa }),
+      EcoApi.getWhere('tahap_read', { id_siswa: idSiswa })
     ]);
 
     const rawPertanyaan = pertanyaanRes.status === 'fulfilled' && Array.isArray(pertanyaanRes.value) ? pertanyaanRes.value : [];
     const rawTantangan = tantanganRes.status === 'fulfilled' && Array.isArray(tantanganRes.value) ? tantanganRes.value : [];
     let rawKeterampilan = keterampilanRes.status === 'fulfilled' && Array.isArray(keterampilanRes.value) ? keterampilanRes.value : [];
+    const rawTahapRead = tahapReadRes.status === 'fulfilled' && Array.isArray(tahapReadRes.value) ? tahapReadRes.value : [];
 
     // Fallback jika getWhere keterampilan_read gagal/kosong
     if (rawKeterampilan.length === 0) {
@@ -2361,6 +2576,33 @@ async function viewDetailRead(idSiswa) {
     const validPertanyaan = rawPertanyaan.filter(item => matchMateriNum(item.id_materi));
     const validTantangan = rawTantangan.filter(item => matchMateriNum(item.id_materi));
     const validKeterampilan = rawKeterampilan.filter(item => matchMateriNum(item.id_materi));
+    const validTahapReadRows = rawTahapRead.filter(item =>
+      item &&
+      String(item.id_siswa || '').trim() === String(idSiswa).trim() &&
+      matchMateriNum(item.id_materi)
+    );
+
+    let readRecord = null;
+    if (validTahapReadRows.length > 0) {
+      validTahapReadRows.forEach(row => {
+        const curId = Number(row.id_read !== undefined && row.id_read !== null ? row.id_read : (row.id || 0)) || 0;
+        const bestId = readRecord
+          ? (Number(readRecord.id_read !== undefined && readRecord.id_read !== null ? readRecord.id_read : (readRecord.id || 0)) || 0)
+          : -1;
+        if (!readRecord || curId >= bestId) {
+          readRecord = row;
+        }
+      });
+    }
+
+    const readTimeInfo = readRecord
+      ? {
+          hasData: true,
+          durasi: String(readRecord.durasi !== undefined && readRecord.durasi !== null ? readRecord.durasi : '').trim() || '-',
+          mulai: formatReadTimestamp(readRecord.mulai_baca),
+          selesai: formatReadTimestamp(readRecord.selesai_baca)
+        }
+      : { hasData: false };
 
     // 2. Isi Header Detail
     const nameEl = document.getElementById('readDetailStudentName');
@@ -2369,6 +2611,50 @@ async function viewDetailRead(idSiswa) {
     if (metaEl) {
       const absenText = student.absen ? ` (No. Absen: ${student.absen})` : '';
       metaEl.textContent = `${activeMateriLabel} • Kelas ${student.kelas} • ${student.sekolah}${absenText}`;
+    }
+
+    // 2B. Render Blok 0: Rincian Waktu Baca Siswa (tabel 'tahap_read')
+    const waktuBadgeEl = document.getElementById('readWaktuBacaStatusBadge');
+    const waktuContentEl = document.getElementById('readWaktuBacaContent');
+    if (waktuBadgeEl) {
+      if (readTimeInfo.hasData) {
+        waktuBadgeEl.textContent = 'Tercatat';
+        waktuBadgeEl.style.background = '#DCFCE7';
+        waktuBadgeEl.style.color = '#166534';
+        waktuBadgeEl.style.borderColor = '#86EFAC';
+      } else {
+        waktuBadgeEl.textContent = 'Belum Membaca';
+        waktuBadgeEl.style.background = '#F1F5F9';
+        waktuBadgeEl.style.color = '#475569';
+        waktuBadgeEl.style.borderColor = '#CBD5E1';
+      }
+    }
+    if (waktuContentEl) {
+      if (readTimeInfo.hasData) {
+        waktuContentEl.innerHTML = `
+          <div class="read-time-summary-grid">
+            <div class="read-time-item">
+              <span class="read-time-label">⏱️ Waktu baca siswa</span>
+              <span class="read-time-value">${escapeHtml(readTimeInfo.durasi)}</span>
+            </div>
+            <div class="read-time-item">
+              <span class="read-time-label">🟢 Waktu mulai baca</span>
+              <span class="read-time-value">${escapeHtml(readTimeInfo.mulai)}</span>
+            </div>
+            <div class="read-time-item">
+              <span class="read-time-label">🏁 Waktu selesai baca</span>
+              <span class="read-time-value">${escapeHtml(readTimeInfo.selesai)}</span>
+            </div>
+          </div>
+        `;
+      } else {
+        waktuContentEl.innerHTML = `
+          <div class="siswa-empty-state" style="padding: 18px 10px;">
+            <span class="siswa-empty-icon" style="font-size: 1.5rem;">📖</span>
+            <div style="font-size: 0.9rem; font-weight: 700;">Siswa belum membaca materi ini</div>
+          </div>
+        `;
+      }
     }
 
     // 3. Render Blok 1: Daftar Pertanyaan Siswa
@@ -2523,6 +2809,7 @@ async function viewDetailRead(idSiswa) {
       student,
       matNum: activeMatNum,
       materiLabel: activeMateriLabel,
+      readTimeInfo,
       pertanyaan: validPertanyaan,
       ideKreatif: uniqueKeterampilan,
       tantangan: validTantangan
@@ -2530,7 +2817,7 @@ async function viewDetailRead(idSiswa) {
 
     const btnPdf = document.getElementById('btnDownloadReadPdf');
     if (btnPdf) {
-      const hasAnyData = validPertanyaan.length > 0 || uniqueKeterampilan.length > 0 || validTantangan.length > 0;
+      const hasAnyData = (readTimeInfo && readTimeInfo.hasData) || validPertanyaan.length > 0 || uniqueKeterampilan.length > 0 || validTantangan.length > 0;
       btnPdf.disabled = !hasAnyData;
       btnPdf.title = hasAnyData
         ? `Unduh PDF Tahap READ ${activeMateriLabel}`
@@ -2563,8 +2850,9 @@ function downloadReadMateriPdf() {
     return;
   }
 
-  const { student, matNum, materiLabel, pertanyaan, ideKreatif, tantangan } = currentReadPdfPayload;
-  if ((!pertanyaan || pertanyaan.length === 0) && (!ideKreatif || ideKreatif.length === 0) && (!tantangan || tantangan.length === 0)) {
+  const { student, matNum, materiLabel, readTimeInfo, pertanyaan, ideKreatif, tantangan } = currentReadPdfPayload;
+  const hasReadTime = Boolean(readTimeInfo && readTimeInfo.hasData);
+  if (!hasReadTime && (!pertanyaan || pertanyaan.length === 0) && (!ideKreatif || ideKreatif.length === 0) && (!tantangan || tantangan.length === 0)) {
     showError('Belum ada data READ pada materi ini untuk diunduh.', 'Data Kosong');
     return;
   }
@@ -2596,6 +2884,30 @@ function downloadReadMateriPdf() {
       accent: '#0369A1',
       titleColor: '#075985'
     });
+
+    doc.addInfoBlock(
+      '⏱️ RINCIAN WAKTU BACA SISWA',
+      hasReadTime
+        ? [
+            `Waktu baca siswa : ${readTimeInfo.durasi || '-'}`,
+            `Waktu mulai baca : ${readTimeInfo.mulai || '-'}`,
+            `Waktu selesai baca : ${readTimeInfo.selesai || '-'}`
+          ]
+        : ['Siswa belum membaca materi ini'],
+      hasReadTime
+        ? {
+            bg: '#F0F9FF',
+            border: '#BAE6FD',
+            accent: '#0284C7',
+            titleColor: '#0369A1'
+          }
+        : {
+            bg: '#F8FAFC',
+            border: '#CBD5E1',
+            accent: '#64748B',
+            titleColor: '#475569'
+          }
+    );
 
     doc.addSectionHeading(
       '1. Pertanyaan Siswa (Tahap READ)',
@@ -3645,12 +3957,55 @@ function renderAnswerDetailItemsList(items, materiItem) {
 }
 
 // ==========================================
-// SISTEM PENILAIAN NLP CLIENT-SIDE ('use' + CACHE 2 LAPIS)
+// SISTEM PENILAIAN NLP CLIENT-SIDE (MULTILINGUAL MINILM + SINGLE-FLIGHT PRELOAD)
 // ==========================================
-const ADMIN_NLP_ENGINE_MODE = 'use';
-const ADMIN_USE_CACHE_DURATION_MS = 2 * 60 * 60 * 1000; // 2 jam RAM/WebGL TTL
-const ADMIN_USE_LOAD_TIMEOUT_MS = 60 * 1000; // 60 detik timeout pemuatan model
-const ADMIN_ECO_NLP_MODEL_META_KEY = 'eco_use_model_meta';
+// Ubah konstanta di bawah ini secara manual jika ingin mengganti engine: 'multilingual-minilm' | 'multilingual-e5' | 'use'
+const ADMIN_NLP_ENGINE_MODE = 'multilingual-minilm';
+
+const ADMIN_NLP_ENGINES = {
+  'multilingual-minilm': {
+    id: 'multilingual-minilm',
+    type: 'transformers',
+    label: 'Multilingual MiniLM-L12-v2',
+    hfModelId: 'Xenova/paraphrase-multilingual-MiniLM-L12-v2',
+    dtype: 'q8',
+    sizeLabel: '~118 MB (Quantized ONNX)',
+    prefixStudent: '',
+    prefixIdeal: ''
+  },
+  'multilingual-e5': {
+    id: 'multilingual-e5',
+    type: 'transformers',
+    label: 'Multilingual E5-Small',
+    hfModelId: 'Xenova/multilingual-e5-small',
+    dtype: 'q8',
+    sizeLabel: '~118 MB (Quantized ONNX)',
+    prefixStudent: 'query: ',
+    prefixIdeal: 'passage: '
+  },
+  'use': {
+    id: 'use',
+    type: 'use',
+    label: 'Universal Sentence Encoder v1.3.3',
+    hfModelId: 'universal-sentence-encoder',
+    dtype: 'fp32',
+    sizeLabel: '~30 MB (IndexedDB)',
+    prefixStudent: '',
+    prefixIdeal: ''
+  }
+};
+
+// 🎯 KONFIGURASI BOBOT PENILAIAN NLP (%) — Tetap menggunakan aturan 40 / 45 / 15
+const ADMIN_NLP_WEIGHTS = {
+  similarityPct: 40, // Kemiripan semantik Multilingual MiniLM (%)
+  keywordPct: 45,    // Kesesuaian kata kunci (%)
+  lengthPct: 15      // Rasio panjang jawaban bersih terhadap jawaban ideal (%)
+};
+
+const ADMIN_NLP_CACHE_DURATION_MS = 2 * 60 * 60 * 1000; // 2 jam RAM TTL
+const ADMIN_NLP_LOAD_TIMEOUT_MS = 180 * 1000; // 180 detik timeout saat ditunggu aktif di tahap ANSWER
+const ADMIN_TRANSFORMERS_CDN_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0';
+const ADMIN_ECO_NLP_MODEL_META_KEY = 'eco_nlp_model_meta';
 const ADMIN_USE_INDEXEDDB_URL = 'indexeddb://eco-use-model';
 const ADMIN_TFJS_CDN_URL = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';
 const ADMIN_USE_CDN_URL = 'https://cdn.jsdelivr.net/npm/@tensorflow-models/universal-sentence-encoder@1.3.3/dist/universal-sentence-encoder.min.js';
@@ -3678,8 +4033,31 @@ const NLP_RUBRIC_LEVELS = [
   }
 ];
 
-let _adminUseModel = null;
-let _adminUseModelLoadedAt = 0;
+let _adminNlpModel = null;
+let _adminNlpModelEngineId = null;
+let _adminNlpModelLoadedAt = 0;
+let _adminNlpLoadPromise = null;
+let _adminNlpAwaitedByAnswer = false;
+let _adminNlpActiveStatusCb = null;
+let _adminNlpLastStatus = {
+  title: 'Memuat Model NLP...',
+  sub: 'Menyiapkan model Multilingual MiniLM...'
+};
+let _adminNlpBgTimerId = null;
+
+function getAdminActiveNlpEngine() {
+  return ADMIN_NLP_ENGINES[ADMIN_NLP_ENGINE_MODE] || ADMIN_NLP_ENGINES['multilingual-minilm'];
+}
+
+function emitAdminNlpStatus(title, sub) {
+  _adminNlpLastStatus = {
+    title: title || 'Memuat Model NLP...',
+    sub: sub || 'Mohon tunggu...'
+  };
+  if (typeof _adminNlpActiveStatusCb === 'function') {
+    _adminNlpActiveStatusCb(_adminNlpLastStatus.title, _adminNlpLastStatus.sub);
+  }
+}
 
 function openNlpRubricModal() {
   const listEl = document.getElementById('nlpRubricList');
@@ -3733,11 +4111,10 @@ function loadAdminScriptDynamic(src) {
   });
 }
 
-function getAdminNlpModelMeta() {
+function getAdminNlpModelMeta(engineId = ADMIN_NLP_ENGINE_MODE) {
   try {
     if (typeof localStorage === 'undefined') return null;
-    const raw = localStorage.getItem(`${ADMIN_ECO_NLP_MODEL_META_KEY}_${ADMIN_NLP_ENGINE_MODE}`) ||
-      localStorage.getItem(ADMIN_ECO_NLP_MODEL_META_KEY);
+    const raw = localStorage.getItem(`${ADMIN_ECO_NLP_MODEL_META_KEY}_${engineId}`);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     return (parsed && typeof parsed === 'object') ? parsed : null;
@@ -3746,159 +4123,391 @@ function getAdminNlpModelMeta() {
   }
 }
 
-function saveAdminNlpModelMeta() {
+function saveAdminNlpModelMeta(engineCfg = getAdminActiveNlpEngine()) {
   try {
-    if (typeof localStorage === 'undefined') return;
+    if (typeof localStorage === 'undefined' || !engineCfg) return;
     const meta = {
-      modelName: 'eco-use-model',
-      modelMode: ADMIN_NLP_ENGINE_MODE,
-      indexedDbKey: ADMIN_USE_INDEXEDDB_URL,
+      engineId: engineCfg.id,
+      modelName: engineCfg.hfModelId,
+      modelMode: engineCfg.type,
+      cacheStorage: engineCfg.type === 'use' ? ADMIN_USE_INDEXEDDB_URL : 'transformers-cache',
       savedAt: Date.now(),
-      version: '1.0.0'
+      version: '2.0.0'
     };
-    const serialized = JSON.stringify(meta);
-    localStorage.setItem(`${ADMIN_ECO_NLP_MODEL_META_KEY}_${ADMIN_NLP_ENGINE_MODE}`, serialized);
-    localStorage.setItem(ADMIN_ECO_NLP_MODEL_META_KEY, serialized);
+    localStorage.setItem(`${ADMIN_ECO_NLP_MODEL_META_KEY}_${engineCfg.id}`, JSON.stringify(meta));
   } catch (e) {}
 }
 
-function clearAdminNlpModelMeta() {
+function clearAdminNlpModelMeta(engineId = ADMIN_NLP_ENGINE_MODE) {
   try {
     if (typeof localStorage === 'undefined') return;
-    localStorage.removeItem(`${ADMIN_ECO_NLP_MODEL_META_KEY}_${ADMIN_NLP_ENGINE_MODE}`);
-    localStorage.removeItem(ADMIN_ECO_NLP_MODEL_META_KEY);
+    localStorage.removeItem(`${ADMIN_ECO_NLP_MODEL_META_KEY}_${engineId}`);
   } catch (e) {}
 }
 
-function destroyAdminUSEModelCache() {
-  if (_adminUseModel) {
+function destroyAdminNlpModelCache() {
+  if (_adminNlpModel) {
     try {
-      if (typeof _adminUseModel.dispose === 'function') {
-        _adminUseModel.dispose();
+      if (typeof _adminNlpModel.dispose === 'function') {
+        _adminNlpModel.dispose();
       }
     } catch (e) {}
   }
-  _adminUseModel = null;
-  _adminUseModelLoadedAt = 0;
+  _adminNlpModel = null;
+  _adminNlpModelEngineId = null;
+  _adminNlpModelLoadedAt = 0;
 }
 
-async function purgeAdminNlpModelStorage() {
-  destroyAdminUSEModelCache();
+async function hasLocalAdminNlpCache(engineCfg = getAdminActiveNlpEngine()) {
+  if (!engineCfg) return false;
+
+  if (engineCfg.type === 'use') {
+    if (typeof tf !== 'undefined' && tf.io && typeof tf.io.listModels === 'function') {
+      try {
+        const models = await tf.io.listModels();
+        return Boolean(models && models[ADMIN_USE_INDEXEDDB_URL]);
+      } catch (e) {
+        return false;
+      }
+    }
+    try {
+      if (typeof indexedDB !== 'undefined' && typeof indexedDB.databases === 'function') {
+        const dbs = await indexedDB.databases();
+        if (!dbs.some(d => d && d.name === 'tensorflowjs')) return false;
+      }
+    } catch (e) {}
+    const meta = getAdminNlpModelMeta(engineCfg.id);
+    return Boolean(meta && meta.cacheStorage === ADMIN_USE_INDEXEDDB_URL);
+  }
+
+  // Untuk Transformers.js (Multilingual MiniLM / E5), cache file ONNX & tokenizer disimpan di Browser Cache Storage
+  if (typeof caches === 'undefined') return false;
   try {
-    if (typeof tf !== 'undefined' && tf.io && typeof tf.io.removeModel === 'function') {
-      await tf.io.removeModel(ADMIN_USE_INDEXEDDB_URL);
+    const cacheNames = await caches.keys();
+    const tfCacheNames = cacheNames.filter(n => n.toLowerCase().includes('transformers'));
+    for (const name of tfCacheNames) {
+      const cache = await caches.open(name);
+      const reqs = await cache.keys();
+      const matchedUrls = reqs
+        .map(r => (r && r.url) || '')
+        .filter(u => u.includes(engineCfg.hfModelId));
+      const hasOnnx = matchedUrls.some(u => u.includes('.onnx'));
+      const hasTokenizer = matchedUrls.some(u => u.includes('tokenizer'));
+      if (hasOnnx && hasTokenizer) return true;
+    }
+  } catch (e) {
+    console.warn('[Admin NLP] Gagal memeriksa cache lokal model:', e);
+  }
+  return false;
+}
+
+async function purgeAdminNlpModelStorage(engineCfg = getAdminActiveNlpEngine()) {
+  destroyAdminNlpModelCache();
+  if (!engineCfg) return;
+
+  if (engineCfg.type === 'use') {
+    try {
+      if (typeof tf !== 'undefined' && tf.io && typeof tf.io.removeModel === 'function') {
+        await tf.io.removeModel(ADMIN_USE_INDEXEDDB_URL);
+      }
+    } catch (e) {}
+    clearAdminNlpModelMeta(engineCfg.id);
+    return;
+  }
+
+  try {
+    if (typeof caches !== 'undefined') {
+      const cacheNames = await caches.keys();
+      const tfCacheNames = cacheNames.filter(n => n.toLowerCase().includes('transformers'));
+      for (const name of tfCacheNames) {
+        const cache = await caches.open(name);
+        const reqs = await cache.keys();
+        for (const req of reqs) {
+          if (req && req.url && req.url.includes(engineCfg.hfModelId)) {
+            await cache.delete(req);
+          }
+        }
+      }
     }
   } catch (e) {}
-  clearAdminNlpModelMeta();
+  clearAdminNlpModelMeta(engineCfg.id);
 }
 
-async function warmUpAdminUSEModel(model) {
-  if (!model || typeof model.embed !== 'function') return;
-  const emb = await model.embed(['pemanasan model bahasa indonesia']);
+async function warmUpAdminNlpModel(model, engineCfg = getAdminActiveNlpEngine()) {
+  if (!model || !engineCfg) return;
+  if (engineCfg.type === 'use') {
+    if (typeof model.embed !== 'function') return;
+    const emb = await model.embed(['pemanasan model bahasa indonesia']);
+    try {
+      const data = await emb.data();
+      if (!data || data.length === 0 || Number.isNaN(data[0])) {
+        throw new Error('NLP_WARMUP_NAN');
+      }
+    } finally {
+      if (emb && typeof emb.dispose === 'function') emb.dispose();
+    }
+    return;
+  }
+
+  const warmText = `${engineCfg.prefixStudent || ''}pemanasan model bahasa indonesia`;
+  const output = await model([warmText], { pooling: 'mean', normalize: true });
   try {
-    const data = await emb.data();
+    const data = output && output.data ? output.data : null;
     if (!data || data.length === 0 || Number.isNaN(data[0])) {
       throw new Error('NLP_WARMUP_NAN');
     }
   } finally {
-    if (emb && typeof emb.dispose === 'function') emb.dispose();
+    if (output && typeof output.dispose === 'function') output.dispose();
   }
 }
 
-/**
- * Memuat model Universal Sentence Encoder ('use') dengan Cache 2 Lapis (RAM 2 jam + IndexedDB 'eco-use-model')
- * serta Self-Healing bila cache IndexedDB rusak atau gagal.
- */
-async function getOrLoadAdminUSEModel(onStatus, forceReload = false) {
+function isAdminNlpMemoryCacheValid(engineId = getAdminActiveNlpEngine().id) {
   const now = Date.now();
-  if (!forceReload && _adminUseModel && (now - _adminUseModelLoadedAt < ADMIN_USE_CACHE_DURATION_MS)) {
-    return _adminUseModel;
-  }
-  if (_adminUseModel && (forceReload || (now - _adminUseModelLoadedAt >= ADMIN_USE_CACHE_DURATION_MS))) {
-    destroyAdminUSEModelCache();
+  return Boolean(
+    _adminNlpModel &&
+    _adminNlpModelEngineId === engineId &&
+    (now - _adminNlpModelLoadedAt < ADMIN_NLP_CACHE_DURATION_MS)
+  );
+}
+
+/**
+ * Pekerja internal single-flight untuk memuat/mengunduh model NLP:
+ * - Mendukung Transformers.js (Multilingual MiniLM / E5 via Cache Storage) dan fallback USE (IndexedDB).
+ * - Mengatur warm-up secara kondisional:
+ *   1) Jika model lokal ditemukan & guru belum masuk/menunggu di ANSWER -> warm-up dilakukan di latar belakang.
+ *   2) Jika model diunduh & guru belum di ANSWER -> tidak perlu warm-up.
+ *   3) Jika guru sudah di ANSWER menunggu pemuatan -> langsung evaluasi jawaban (jawaban siswa ke-1 sekaligus warm-up).
+ */
+async function executeAdminNlpLoadWorker(engineCfg, localCacheExists, forceReload = false) {
+  if (forceReload || (_adminNlpModel && _adminNlpModelEngineId !== engineCfg.id) || (_adminNlpModel && (Date.now() - _adminNlpModelLoadedAt >= ADMIN_NLP_CACHE_DURATION_MS))) {
+    destroyAdminNlpModelCache();
   }
 
-  const updateStatus = (title, sub) => {
-    if (typeof onStatus === 'function') onStatus(title, sub);
-  };
+  let loadedModel = null;
 
-  const loadPipeline = async () => {
+  if (engineCfg.type === 'use') {
     if (typeof tf === 'undefined') {
-      updateStatus('Menyiapkan Pustaka AI...', 'Mengunduh TensorFlow.js v4.22.0...');
+      emitAdminNlpStatus('Menyiapkan Pustaka AI...', 'Mengunduh TensorFlow.js v4.22.0...');
       await loadAdminScriptDynamic(ADMIN_TFJS_CDN_URL);
     }
     if (typeof use === 'undefined') {
-      updateStatus('Menyiapkan Pustaka AI...', 'Mengunduh Universal Sentence Encoder v1.3.3...');
+      emitAdminNlpStatus('Menyiapkan Pustaka AI...', 'Mengunduh Universal Sentence Encoder v1.3.3...');
       await loadAdminScriptDynamic(ADMIN_USE_CDN_URL);
     }
     if (typeof use === 'undefined' || typeof use.load !== 'function') {
       throw new Error('Pustaka Universal Sentence Encoder (use) gagal dimuat.');
     }
 
-    let model = null;
-
-    // Lapis 1: Periksa IndexedDB lokal ('indexeddb://eco-use-model')
     if (!forceReload && typeof tf !== 'undefined' && tf.io && typeof tf.io.listModels === 'function') {
       try {
-        updateStatus('Memeriksa Cache Model NLP...', 'Mencari model USE di penyimpanan lokal IndexedDB...');
+        emitAdminNlpStatus('Memeriksa Cache Model NLP...', 'Mencari model USE di penyimpanan lokal IndexedDB...');
         const models = await tf.io.listModels();
         if (models && models[ADMIN_USE_INDEXEDDB_URL]) {
-          updateStatus('Memuat Model NLP Lokal...', 'Memuat Universal Sentence Encoder dari cache IndexedDB (~1–2 detik)...');
-          model = await use.load({ modelUrl: ADMIN_USE_INDEXEDDB_URL });
-          await warmUpAdminUSEModel(model);
-          if (!getAdminNlpModelMeta()) saveAdminNlpModelMeta();
+          emitAdminNlpStatus('Memuat Model NLP Lokal...', 'Memuat model dari cache IndexedDB (~1–2 detik)...');
+          loadedModel = await use.load({ modelUrl: ADMIN_USE_INDEXEDDB_URL });
+          if (!getAdminNlpModelMeta(engineCfg.id)) saveAdminNlpModelMeta(engineCfg);
         }
       } catch (idbErr) {
-        console.warn('[Admin NLP] Cache IndexedDB gagal/korup, membersihkan cache lokal & memuat ulang dari server:', idbErr);
-        await purgeAdminNlpModelStorage();
-        model = null;
+        console.warn('[Admin NLP] Cache IndexedDB gagal/korup, membersihkan cache lokal:', idbErr);
+        await purgeAdminNlpModelStorage(engineCfg);
+        loadedModel = null;
       }
     }
 
-    // Unduh pertama kali (atau reload bersih) dari CDN/server lalu simpan ke IndexedDB
-    if (!model) {
-      updateStatus('Memuat Model NLP dari Server...', 'Mengunduh model AI Universal Sentence Encoder (~30 MB) untuk pertama kali. Mohon tunggu...');
-      model = await use.load();
-      await warmUpAdminUSEModel(model);
-
+    if (!loadedModel) {
+      localCacheExists = false;
+      emitAdminNlpStatus('Memuat Model NLP dari Server...', `Mengunduh model ${engineCfg.label} (${engineCfg.sizeLabel})...`);
+      loadedModel = await use.load();
       try {
-        if (model && typeof model.save === 'function') {
-          await model.save(ADMIN_USE_INDEXEDDB_URL);
-          saveAdminNlpModelMeta();
-        } else if (model && model.model && typeof model.model.save === 'function') {
-          await model.model.save(ADMIN_USE_INDEXEDDB_URL);
-          saveAdminNlpModelMeta();
+        if (loadedModel && typeof loadedModel.save === 'function') {
+          await loadedModel.save(ADMIN_USE_INDEXEDDB_URL);
+          saveAdminNlpModelMeta(engineCfg);
+        } else if (loadedModel && loadedModel.model && typeof loadedModel.model.save === 'function') {
+          await loadedModel.model.save(ADMIN_USE_INDEXEDDB_URL);
+          saveAdminNlpModelMeta(engineCfg);
         }
       } catch (saveErr) {
         console.warn('[Admin NLP] Model gagal disimpan ke IndexedDB, tetap berjalan dari memori:', saveErr);
       }
     }
+  } else {
+    emitAdminNlpStatus('Menyiapkan Mesin NLP...', `Memuat pustaka Transformers.js untuk ${engineCfg.label}...`);
+    let transformersMod;
+    try {
+      transformersMod = await import(ADMIN_TRANSFORMERS_CDN_URL);
+    } catch (importErr) {
+      const isFileOrigin = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
+      throw new Error(
+        isFileOrigin
+          ? 'Pustaka Transformers.js perlu dibuka melalui server HTTP/HTTPS (localhost), bukan file:// langsung.'
+          : `Gagal memuat pustaka Transformers.js: ${importErr.message || 'Periksa koneksi internet.'}`
+      );
+    }
 
-    _adminUseModel = model;
-    _adminUseModelLoadedAt = Date.now();
-    return model;
-  };
+    const { pipeline, env } = transformersMod;
+    env.allowLocalModels = false;
+    env.useBrowserCache = (typeof caches !== 'undefined');
+
+    emitAdminNlpStatus(
+      localCacheExists ? 'Memuat Model NLP Lokal...' : `Mengunduh Model ${engineCfg.label}...`,
+      localCacheExists
+        ? `Memuat ${engineCfg.hfModelId} dari cache browser ke memori...`
+        : `Mengunduh ${engineCfg.hfModelId} (${engineCfg.sizeLabel}) untuk pertama kali. Mohon tunggu...`
+    );
+
+    let lastPct = -1;
+    const progressCallback = (p) => {
+      if (!p) return;
+      if (p.status === 'progress' && typeof p.progress === 'number') {
+        const pct = Math.round(p.progress);
+        if (pct !== lastPct) {
+          lastPct = pct;
+          const fileName = p.file ? p.file.split('/').pop() : 'model ONNX';
+          emitAdminNlpStatus(
+            localCacheExists ? 'Memuat Model NLP Lokal...' : `Mengunduh Model ${engineCfg.label}...`,
+            `Memproses ${fileName} (${pct}%) — ${engineCfg.sizeLabel}...`
+          );
+        }
+      } else if (p.status === 'done' && p.file && p.file.includes('.onnx')) {
+        emitAdminNlpStatus(
+          'Menginisialisasi Model NLP...',
+          `Menyiapkan runtime ONNX untuk ${engineCfg.label} di memori browser...`
+        );
+      }
+    };
+
+    loadedModel = await pipeline('feature-extraction', engineCfg.hfModelId, {
+      dtype: engineCfg.dtype || 'q8',
+      progress_callback: progressCallback
+    });
+    saveAdminNlpModelMeta(engineCfg);
+  }
+
+  _adminNlpModel = loadedModel;
+  _adminNlpModelEngineId = engineCfg.id;
+  _adminNlpModelLoadedAt = Date.now();
+
+  // Aturan warm-up:
+  // - Jika model ditemukan di cache lokal DAN guru tidak sedang menunggu di ANSWER -> warm-up di latar belakang.
+  // - Jika model baru diunduh DAN guru tidak di ANSWER -> tidak perlu warm-up.
+  // - Jika guru sudah di ANSWER menunggu hasil -> skip warm-up (jawaban siswa pertama langsung menjadi warm-up).
+  if (localCacheExists && !_adminNlpAwaitedByAnswer) {
+    try {
+      await warmUpAdminNlpModel(loadedModel, engineCfg);
+    } catch (warmErr) {
+      console.warn('[Admin NLP] Warm-up latar belakang gagal, membersihkan cache korup:', warmErr);
+      await purgeAdminNlpModelStorage(engineCfg);
+      throw warmErr;
+    }
+  }
+
+  return loadedModel;
+}
+
+function startAdminNlpLoadSingleFlight(engineCfg, localCacheExists, forceReload = false) {
+  if (!forceReload && _adminNlpLoadPromise) {
+    return _adminNlpLoadPromise;
+  }
+
+  const workerPromise = executeAdminNlpLoadWorker(engineCfg, localCacheExists, forceReload)
+    .finally(() => {
+      if (_adminNlpLoadPromise === workerPromise) {
+        _adminNlpLoadPromise = null;
+      }
+    });
+
+  _adminNlpLoadPromise = workerPromise;
+  return workerPromise;
+}
+
+/**
+ * Dipanggil otomatis di latar belakang setelah proses login & muat data siswa selesai (anti-block login).
+ */
+function scheduleAdminNlpBackgroundLoad(delayMs = 350) {
+  if (_adminNlpBgTimerId) {
+    clearTimeout(_adminNlpBgTimerId);
+    _adminNlpBgTimerId = null;
+  }
+  _adminNlpBgTimerId = setTimeout(async () => {
+    _adminNlpBgTimerId = null;
+    const engineCfg = getAdminActiveNlpEngine();
+    if (isAdminNlpMemoryCacheValid(engineCfg.id) || _adminNlpLoadPromise) {
+      return;
+    }
+    try {
+      const localExists = await hasLocalAdminNlpCache(engineCfg);
+      await startAdminNlpLoadSingleFlight(engineCfg, localExists, false);
+    } catch (bgErr) {
+      console.warn('[Admin NLP] Pemuatan model latar belakang belum berhasil (akan dicoba ulang saat menilai):', bgErr);
+    }
+  }, delayMs);
+}
+
+/**
+ * Mengambil model NLP aktif (langsung dari RAM bila siap, melanjutkan unduhan latar belakang yang masih berjalan,
+ * atau memuat baru dengan batas timeout 180 detik saat ditunggu oleh guru di halaman ANSWER).
+ */
+async function getOrLoadAdminNlpModel(onStatus, forceReload = false) {
+  const engineCfg = getAdminActiveNlpEngine();
+
+  if (!forceReload && isAdminNlpMemoryCacheValid(engineCfg.id)) {
+    return _adminNlpModel;
+  }
+
+  if (forceReload) {
+    await purgeAdminNlpModelStorage(engineCfg);
+  }
+
+  _adminNlpAwaitedByAnswer = true;
+  _adminNlpActiveStatusCb = (typeof onStatus === 'function') ? onStatus : null;
 
   let timerId = null;
-  const timeoutPromise = new Promise((_, reject) => {
-    timerId = setTimeout(() => {
-      reject(new Error('Pemuatan model NLP melebihi batas waktu (60 detik). Periksa koneksi internet Anda.'));
-    }, ADMIN_USE_LOAD_TIMEOUT_MS);
-  });
-
   try {
-    return await Promise.race([loadPipeline(), timeoutPromise]);
+    let targetPromise = (!forceReload && _adminNlpLoadPromise) ? _adminNlpLoadPromise : null;
+
+    if (targetPromise) {
+      // Lanjutkan progres unduhan/pemuatan latar belakang yang sedang berlangsung ke load screen
+      emitAdminNlpStatus(_adminNlpLastStatus.title, _adminNlpLastStatus.sub);
+    } else {
+      emitAdminNlpStatus('Memeriksa Cache Model NLP...', `Mencari cache lokal model ${engineCfg.label}...`);
+      const localExists = forceReload ? false : await hasLocalAdminNlpCache(engineCfg);
+      targetPromise = startAdminNlpLoadSingleFlight(engineCfg, localExists, forceReload);
+    }
+
+    const timeoutPromise = new Promise((_, reject) => {
+      timerId = setTimeout(() => {
+        reject(new Error('Pemuatan model NLP melebihi batas waktu (180 detik). Periksa koneksi internet Anda.'));
+      }, ADMIN_NLP_LOAD_TIMEOUT_MS);
+    });
+
+    return await Promise.race([targetPromise, timeoutPromise]);
   } finally {
     if (timerId) clearTimeout(timerId);
+    _adminNlpActiveStatusCb = null;
+    _adminNlpAwaitedByAnswer = false;
   }
 }
 
-async function computeAdminSemanticSimilarity(studentText, idealText, model) {
+async function computeAdminSemanticSimilarity(studentText, idealText, model, engineCfg = getAdminActiveNlpEngine()) {
   if (!studentText || !studentText.trim() || !idealText || !idealText.trim()) return 0;
-  const embeddings = await model.embed([studentText.trim(), idealText.trim()]);
+
+  let data = null;
+  let tensorToDispose = null;
+
   try {
-    const data = await embeddings.data();
-    const dim = Math.floor(data.length / 2);
+    if (engineCfg.type === 'use') {
+      const embeddings = await model.embed([studentText.trim(), idealText.trim()]);
+      tensorToDispose = embeddings;
+      data = await embeddings.data();
+    } else {
+      const sInput = `${engineCfg.prefixStudent || ''}${studentText.trim()}`;
+      const iInput = `${engineCfg.prefixIdeal || ''}${idealText.trim()}`;
+      const output = await model([sInput, iInput], { pooling: 'mean', normalize: true });
+      tensorToDispose = output;
+      data = output && output.data ? output.data : null;
+    }
+
+    const dim = data ? Math.floor(data.length / 2) : 0;
     if (!dim) throw new Error('NLP_NAN_EMPTY_DIM');
 
     let dot = 0;
@@ -3922,8 +4531,8 @@ async function computeAdminSemanticSimilarity(studentText, idealText, model) {
     }
     return Math.max(0, Math.min(1, cos));
   } finally {
-    if (embeddings && typeof embeddings.dispose === 'function') {
-      embeddings.dispose();
+    if (tensorToDispose && typeof tensorToDispose.dispose === 'function') {
+      tensorToDispose.dispose();
     }
   }
 }
@@ -3955,6 +4564,31 @@ function computeAdminKeywordScore(studentText, keywords) {
   return Math.max(0, Math.min(1, matched / keywords.length));
 }
 
+function cleanAdminTextFromWord(text) {
+  if (typeof text !== 'string') return '';
+  let cleaned = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  cleaned = cleaned.replace(/\t/g, ' ');
+  cleaned = cleaned.split('\n').map(line => line.trim()).join('\n');
+  cleaned = cleaned.replace(/\n\s*\n/g, '\n');
+  cleaned = cleaned.replace(/^\s*\n/gm, '');
+  cleaned = cleaned.replace(/\n\s*$/gm, '');
+  cleaned = cleaned.replace(/\s+/g, ' ');
+  cleaned = cleaned.replace(/[\u2018\u2019]/g, "'");
+  cleaned = cleaned.replace(/[\u201C\u201D]/g, '"');
+  cleaned = cleaned.replace(/[\u2013\u2014]/g, '-');
+  cleaned = cleaned.replace(/[\u2026]/g, '...');
+  cleaned = cleaned.normalize('NFC');
+  return cleaned.trim();
+}
+
+function computeAdminLengthScore(cleanAnswer, cleanIdeal) {
+  const ansLen = cleanAnswer ? cleanAnswer.length : 0;
+  const idealLen = cleanIdeal ? cleanIdeal.length : 0;
+  if (ansLen === 0) return 0;
+  if (idealLen <= 0) return 1;
+  return Math.max(0, Math.min(1, ansLen / idealLen));
+}
+
 function mapAdminCombinedScoreToLevel(combined0to1) {
   const val = Number(combined0to1);
   if (!Number.isFinite(val)) return 1;
@@ -3966,27 +4600,38 @@ function mapAdminCombinedScoreToLevel(combined0to1) {
 
 /**
  * Mengevaluasi satu jawaban siswa dengan Self-Healing Cache:
- * Jika inferensi menghasilkan NaN / error, bersihkan IndexedDB + RAM cache, muat ulang model bersih dari server, lalu ulangi sekali.
+ * Menggunakan 3 parameter (Similarity + Kata Kunci + Panjang Jawaban) sesuai bobot ADMIN_NLP_WEIGHTS (40/45/15).
+ * Jika inferensi menghasilkan NaN / error, bersihkan cache lokal + RAM, muat ulang model bersih dari server, lalu ulangi sekali.
  */
 async function evaluateSingleAnswerWithSelfHealing(studentText, refData, modelRef, onStatus) {
-  const idealText = (refData && refData.jawaban_ideal) ? String(refData.jawaban_ideal) : '';
+  const engineCfg = getAdminActiveNlpEngine();
+  const rawIdealText = (refData && refData.jawaban_ideal) ? String(refData.jawaban_ideal) : '';
   const keywords = (refData && Array.isArray(refData.kata_kunci)) ? refData.kata_kunci : [];
+
+  const cleanAnswer = cleanAdminTextFromWord(String(studentText || ''));
+  const cleanIdeal = cleanAdminTextFromWord(rawIdealText);
 
   let semantic = 0;
   try {
-    semantic = await computeAdminSemanticSimilarity(studentText, idealText, modelRef.current);
+    semantic = await computeAdminSemanticSimilarity(cleanAnswer, cleanIdeal, modelRef.current, engineCfg);
   } catch (evalErr) {
     console.warn('[Admin NLP] Deteksi error / NaN saat inferensi, menjalankan self-healing cache & muat ulang dari server:', evalErr);
     if (typeof onStatus === 'function') {
       onStatus('Memperbaiki Cache Model NLP...', 'Model terdeteksi bermasalah (NaN/corrupt). Membersihkan cache lokal dan memuat ulang dari server...');
     }
-    await purgeAdminNlpModelStorage();
-    modelRef.current = await getOrLoadAdminUSEModel(onStatus, true);
-    semantic = await computeAdminSemanticSimilarity(studentText, idealText, modelRef.current);
+    await purgeAdminNlpModelStorage(engineCfg);
+    modelRef.current = await getOrLoadAdminNlpModel(onStatus, true);
+    semantic = await computeAdminSemanticSimilarity(cleanAnswer, cleanIdeal, modelRef.current, engineCfg);
   }
 
-  const kwScore = computeAdminKeywordScore(studentText, keywords);
-  const combined = (semantic * 0.70) + (kwScore * 0.30);
+  const kwScore = computeAdminKeywordScore(cleanAnswer, keywords);
+  const lenScore = computeAdminLengthScore(cleanAnswer, cleanIdeal);
+
+  const wSim = Number(ADMIN_NLP_WEIGHTS.similarityPct || 0) / 100;
+  const wKey = Number(ADMIN_NLP_WEIGHTS.keywordPct || 0) / 100;
+  const wLen = Number(ADMIN_NLP_WEIGHTS.lengthPct || 0) / 100;
+
+  const combined = (semantic * wSim) + (kwScore * wKey) + (lenScore * wLen);
   if (!Number.isFinite(combined)) {
     throw new Error('Hasil perhitungan skor NLP tidak valid (NaN).');
   }
@@ -4024,12 +4669,13 @@ async function evaluateCurrentAnswerWithNlp() {
   const btnNlp = document.getElementById('btnEvaluateAnswerNlp');
   if (btnNlp) btnNlp.disabled = true;
 
-  showLoading('Memuat Model NLP...', 'Memeriksa ketersediaan model Universal Sentence Encoder di IndexedDB...');
+  const engineCfg = getAdminActiveNlpEngine();
+  showLoading('Memuat Model NLP...', `Memeriksa kesiapan model ${engineCfg.label}...`);
 
   let updatedCount = 0;
   try {
     const modelRef = {
-      current: await getOrLoadAdminUSEModel((title, sub) => showLoading(title, sub), false)
+      current: await getOrLoadAdminNlpModel((title, sub) => showLoading(title, sub), false)
     };
 
     for (let i = 0; i < patchTargets.length; i++) {
@@ -4104,6 +4750,11 @@ window.loadAnswerSiswaTable = loadAnswerSiswaTable;
 window.viewDetailAnswer = viewDetailAnswer;
 window.closeDetailAnswer = closeDetailAnswer;
 window.downloadAnswerMateriPdf = downloadAnswerMateriPdf;
+window.ADMIN_NLP_ENGINE_MODE = ADMIN_NLP_ENGINE_MODE;
+window.ADMIN_NLP_ENGINES = ADMIN_NLP_ENGINES;
+window.ADMIN_NLP_WEIGHTS = ADMIN_NLP_WEIGHTS;
+window.cleanAdminTextFromWord = cleanAdminTextFromWord;
+window.scheduleAdminNlpBackgroundLoad = scheduleAdminNlpBackgroundLoad;
 window.evaluateCurrentAnswerWithNlp = evaluateCurrentAnswerWithNlp;
 window.openNlpRubricModal = openNlpRubricModal;
 window.closeNlpRubricModal = closeNlpRubricModal;
@@ -9129,6 +9780,11 @@ window.closeDetailLaporan = closeDetailLaporan;
 window.downloadLaporanMateriPdf = downloadLaporanMateriPdf;
 
 function doAdminLogout() {
+  if (_adminNlpBgTimerId) {
+    clearTimeout(_adminNlpBgTimerId);
+    _adminNlpBgTimerId = null;
+  }
+
   // Sembunyikan Dashboard, Tampilkan Login
   document.getElementById('adminDashboard').style.display = 'none';
   document.getElementById('adminLogin').style.display = 'flex';
