@@ -667,17 +667,36 @@
       <div class="card-title"><span class="icon">✍️</span>Jawaban Setelah Tahap EXPLAIN</div>
       <p class="discuss-help">Selesaikan seluruh soal pada setiap materi. Total ada <strong>50 jawaban hasil EXPLAIN</strong>.</p>
 
-      <!-- Identitas Kelompok EXPLAIN (Tersinkronisasi dari DISCUSS) -->
-      <div class="discuss-group-display" id="explainGroupDisplay" style="display: none;">
+      <!-- Identitas Kelompok EXPLAIN (Tema Hijau EXPLAIN, Tersinkronisasi dari DISCUSS) -->
+      <div class="discuss-group-display explain-group-display" id="explainGroupDisplay" style="display: none;">
         <div class="dgd-content">
           <div class="dgd-row">
-            <span class="dgd-label">Kelompok Diskusi:</span>
+            <span class="dgd-label">🏷️ Kelompok Diskusi:</span>
             <span class="dgd-title" id="explainGroupDisplayTitle">-</span>
           </div>
           <div class="dgd-row">
-            <span class="dgd-label">Anggota:</span>
+            <span class="dgd-label">👥 Anggota:</span>
             <span class="dgd-members" id="explainGroupDisplayMembers">-</span>
           </div>
+        </div>
+      </div>
+
+      <!-- Keterangan Pembagian Tugas / Peran Kelompok (Tersinkronisasi dari DISCUSS) -->
+      <div class="discuss-roles-card explain-roles-card" id="explainRolesCard" style="display: none;">
+        <div class="drc-header">
+          <div class="drc-title-wrap">
+            <span class="drc-icon">👥</span>
+            <strong>Pembagian Peran Kelompok</strong>
+          </div>
+          <span class="drc-badge" id="explainRolesBadge">Dari DISCUSS</span>
+        </div>
+        <div class="drc-body" id="explainRolesContent">
+          <p class="drc-empty-text">Belum ada pembagian peran khusus dari tahap DISCUSS.</p>
+        </div>
+        <div class="drc-actions-footer">
+          <button type="button" class="btn-role-info" onclick="openModalInfoPeran()">
+            <span>ℹ️ Info Peran</span>
+          </button>
         </div>
       </div>
 
@@ -1327,72 +1346,74 @@
       </div>
     </div>
 
-    <!-- Body Modal: 2 Kolom Seimbang di Layar Komputer / Tablet -->
-    <div class="discuss-modal-grid">
-      <!-- Kolom Kiri: Nama Kelompok & Anggota Terpilih -->
-      <div class="discuss-modal-col">
-        <!-- 1. Input Nama Kelompok -->
-        <div class="discuss-form-group">
-          <label for="inputNamaKelompok" class="discuss-form-label">
-            <span class="dfl-icon">🏷️</span>
-            <span>Nama Kelompok <em class="req-star">*</em></span>
-          </label>
-          <input type="text" id="inputNamaKelompok" class="discuss-input" placeholder="Contoh: Tim Cendrawasih / Harimau Sumatera" required autocomplete="off">
-          <span class="discuss-field-hint">Beri nama kelompokmu yang menarik dan kompak.</span>
+    <!-- Body Modal: Scrollable di tengah agar Header & Footer selalu terlihat -->
+    <div class="discuss-modal-body">
+      <div class="discuss-modal-grid">
+        <!-- Kolom Kiri: Nama Kelompok & Anggota Terpilih -->
+        <div class="discuss-modal-col">
+          <!-- 1. Input Nama Kelompok -->
+          <div class="discuss-form-group">
+            <label for="inputNamaKelompok" class="discuss-form-label">
+              <span class="dfl-icon">🏷️</span>
+              <span>Nama Kelompok <em class="req-star">*</em></span>
+            </label>
+            <input type="text" id="inputNamaKelompok" class="discuss-input" placeholder="Contoh: Tim Cendrawasih / Harimau Sumatera" required autocomplete="off">
+            <span class="discuss-field-hint">Beri nama kelompokmu yang menarik dan kompak.</span>
+          </div>
+
+          <!-- 2. Anggota Terpilih (Pill Chips) -->
+          <div class="discuss-form-group flex-col-grow">
+            <div class="label-row-between">
+              <label class="discuss-form-label" style="margin:0;">
+                <span class="dfl-icon">👥</span>
+                <span>Anggota Terpilih:</span>
+              </label>
+              <span id="selectedMembersCount" class="selected-badge">1 terpilih</span>
+            </div>
+            <div id="selectedMembersChips" class="members-chips-container">
+              <!-- Rendered dynamically -->
+            </div>
+            <span class="discuss-field-hint">Klik tanda ✕ pada nama untuk membatalkan pilihan.</span>
+            <span class="discuss-field-hint" style="color: #b45309; font-weight: 500; display: block; margin-top: 4px;">⚠️ Pastikan nama anggota sudah benar.</span>
+          </div>
         </div>
 
-        <!-- 2. Anggota Terpilih (Pill Chips) -->
-        <div class="discuss-form-group flex-col-grow">
-          <div class="label-row-between">
-            <label class="discuss-form-label" style="margin:0;">
-              <span class="dfl-icon">👥</span>
-              <span>Anggota Terpilih:</span>
-            </label>
-            <span id="selectedMembersCount" class="selected-badge">1 terpilih</span>
-          </div>
-          <div id="selectedMembersChips" class="members-chips-container">
-            <!-- Rendered dynamically -->
-          </div>
-          <span class="discuss-field-hint">Klik tanda ✕ pada nama untuk membatalkan pilihan.</span>
-          <span class="discuss-field-hint" style="color: #b45309; font-weight: 500; display: block; margin-top: 4px;">⚠️ Pastikan nama anggota sudah benar.</span>
-        </div>
-      </div>
-
-      <!-- Kolom Kanan: Cari Teman Sekelas & Failsafe Manual -->
-      <div class="discuss-modal-col">
-        <!-- 3. Pencarian Teman Sekelas -->
-        <div class="discuss-form-group flex-col-grow" style="margin-bottom:0;">
-          <div class="label-row-between">
-            <label for="inputSearchClassmate" class="discuss-form-label" style="margin:0;">
-              <span class="dfl-icon">🔍</span>
-              <span>Cari Teman Sekelas:</span>
-            </label>
-            <span id="searchClassInfo" class="class-info-badge">Kelas -</span>
-          </div>
-          <div class="search-input-wrap">
-            <input type="text" id="inputSearchClassmate" class="discuss-input search-input-field" placeholder="Ketik nama atau no absen teman..." oninput="filterClassmatesList(this.value)">
-          </div>
-          
-          <!-- Daftar Teman -->
-          <div id="classmatesListContainer" class="classmates-list-box">
-            <div class="classmates-loading">Memuat daftar teman sekelas...</div>
-          </div>
-          
-          <!-- Failsafe Manual -->
-          <div class="manual-add-wrap">
-            <button type="button" class="btn-text-manual" onclick="toggleManualClassmateInput()">
-              <span style="display: none;">+ Teman belum ada di daftar? Tambah nama manual</span>
-            </button>
-            <div id="manualClassmateForm" class="manual-classmate-form" style="display:none;">
-              <input type="text" id="inputManualName" class="discuss-input manual-input" placeholder="Nama temanmu...">
-              <button type="button" class="btn-manual-add" onclick="addManualClassmate()">+ Tambah</button>
+        <!-- Kolom Kanan: Cari Teman Sekelas & Failsafe Manual -->
+        <div class="discuss-modal-col">
+          <!-- 3. Pencarian Teman Sekelas -->
+          <div class="discuss-form-group flex-col-grow" style="margin-bottom:0;">
+            <div class="label-row-between">
+              <label for="inputSearchClassmate" class="discuss-form-label" style="margin:0;">
+                <span class="dfl-icon">🔍</span>
+                <span>Cari Teman Sekelas:</span>
+              </label>
+              <span id="searchClassInfo" class="class-info-badge">Kelas -</span>
+            </div>
+            <div class="search-input-wrap">
+              <input type="text" id="inputSearchClassmate" class="discuss-input search-input-field" placeholder="Ketik nama atau no absen teman..." oninput="filterClassmatesList(this.value)">
+            </div>
+            
+            <!-- Daftar Teman -->
+            <div id="classmatesListContainer" class="classmates-list-box">
+              <div class="classmates-loading">Memuat daftar teman sekelas...</div>
+            </div>
+            
+            <!-- Failsafe Manual -->
+            <div class="manual-add-wrap">
+              <button type="button" class="btn-text-manual" onclick="toggleManualClassmateInput()">
+                <span style="display: none;">+ Teman belum ada di daftar? Tambah nama manual</span>
+              </button>
+              <div id="manualClassmateForm" class="manual-classmate-form" style="display:none;">
+                <input type="text" id="inputManualName" class="discuss-input manual-input" placeholder="Nama temanmu...">
+                <button type="button" class="btn-manual-add" onclick="addManualClassmate()">+ Tambah</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Tombol Aksi Proporsional -->
+    <!-- Footer Modal Tetap (Selalu terlihat tanpa scroll) -->
     <div class="discuss-modal-actions">
       <button type="button" class="btn-modal-cancel" onclick="closeModalKelompokDiscuss()">Batal</button>
       <button type="button" id="btnSubmitKelompok" class="btn-modal-submit" onclick="submitKelompokDiscuss()">
@@ -1419,17 +1440,19 @@
     </div>
 
     <!-- Daftar Anggota & Pemilihan Tugas -->
-    <div style="margin: 14px 0 6px; width: 100%;">
-      <div class="label-row-between" style="margin-bottom: 8px;">
-        <span style="font-weight: 800; font-size: 0.8rem; color: #475569; letter-spacing: 0.5px;">DAFTAR ANGGOTA</span>
-        <span style="font-weight: 800; font-size: 0.8rem; color: #475569; letter-spacing: 0.5px;">PILIH PERAN</span>
-      </div>
-      <div id="rolesMemberListContainer" style="max-height: 280px; overflow-y: auto; padding-right: 4px;">
-        <!-- Rendered dynamically -->
+    <div class="discuss-modal-body">
+      <div style="width: 100%;">
+        <div class="label-row-between" style="margin-bottom: 8px;">
+          <span style="font-weight: 800; font-size: 0.8rem; color: #475569; letter-spacing: 0.5px;">DAFTAR ANGGOTA</span>
+          <span style="font-weight: 800; font-size: 0.8rem; color: #475569; letter-spacing: 0.5px;">PILIH PERAN</span>
+        </div>
+        <div id="rolesMemberListContainer" style="max-height: 280px; overflow-y: auto; padding-right: 4px;">
+          <!-- Rendered dynamically -->
+        </div>
       </div>
     </div>
 
-    <div class="discuss-modal-actions" style="margin-top: 18px;">
+    <div class="discuss-modal-actions">
       <button type="button" class="btn-modal-cancel" onclick="closeModalPembagianPeran()">Batal</button>
       <button type="button" id="btnSaveRoles" class="btn-modal-submit" onclick="savePembagianPeran()">
         <span>💾 Simpan Pembagian Peran</span>
@@ -1454,26 +1477,28 @@
       </div>
     </div>
 
-    <div class="role-info-grid">
-      <div class="role-info-item">
-        <span class="role-info-badge role-tag-ketua">👑 Ketua</span>
-        <p class="role-info-desc">Menjaga fokus dan kesempatan bicara</p>
-      </div>
-      <div class="role-info-item">
-        <span class="role-info-badge role-tag-notulis">✍️ Notulis</span>
-        <p class="role-info-desc">Mencatat hasil diskusi untuk setiap soal</p>
-      </div>
-      <div class="role-info-item">
-        <span class="role-info-badge role-tag-juru-bicara">📢 Juru Bicara</span>
-        <p class="role-info-desc">Menyiapkan hasil untuk tahap EXPLAIN</p>
-      </div>
-      <div class="role-info-item">
-        <span class="role-info-badge role-tag-penguji-gagasan">🔍 Penguji Gagasan</span>
-        <p class="role-info-desc">Menanyakan alasan dan memeriksa bukti</p>
+    <div class="discuss-modal-body">
+      <div class="role-info-grid">
+        <div class="role-info-item">
+          <span class="role-info-badge role-tag-ketua">👑 Ketua</span>
+          <p class="role-info-desc">Menjaga fokus dan kesempatan bicara</p>
+        </div>
+        <div class="role-info-item">
+          <span class="role-info-badge role-tag-notulis">✍️ Notulis</span>
+          <p class="role-info-desc">Mencatat hasil diskusi untuk setiap soal</p>
+        </div>
+        <div class="role-info-item">
+          <span class="role-info-badge role-tag-juru-bicara">📢 Juru Bicara</span>
+          <p class="role-info-desc">Menyiapkan hasil untuk tahap EXPLAIN</p>
+        </div>
+        <div class="role-info-item">
+          <span class="role-info-badge role-tag-penguji-gagasan">🔍 Penguji Gagasan</span>
+          <p class="role-info-desc">Menanyakan alasan dan memeriksa bukti</p>
+        </div>
       </div>
     </div>
 
-    <div class="discuss-modal-actions" style="justify-content: flex-end; margin-top: 14px;">
+    <div class="discuss-modal-actions" style="justify-content: flex-end;">
       <button type="button" class="btn-modal-submit" onclick="closeModalInfoPeran()" style="background: #0284c7; min-width: 120px;">
         <span>Mengerti</span>
       </button>
