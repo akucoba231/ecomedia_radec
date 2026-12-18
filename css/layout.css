@@ -1,0 +1,158 @@
+/**
+ * EcoMedia RADEC - Layout & Shell Structure
+ */
+
+/* ═══ HERO ═══ */
+.hero {
+  background: linear-gradient(145deg, #0A3D1F 0%, #165C30 45%, #1B6FB5 100%);
+  padding: 36px 20px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-orbs {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 80%, rgba(74,184,232,.18) 0%, transparent 50%),
+    radial-gradient(circle at 85% 20%, rgba(245,200,66,.14) 0%, transparent 45%),
+    radial-gradient(circle at 50% 110%, rgba(26,140,74,.25) 0%, transparent 40%);
+}
+.model-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.16);
+  border: 1.5px solid rgba(255,255,255,.35);
+  color: #fff;
+  font-size: 1rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+  padding: 8px 18px; border-radius: 50px;
+  margin-bottom: 16px;
+}
+.model-badge .dot { width:10px;height:10px;border-radius:50%;background:#78E6A0; animation: pulse-dot 2s ease-in-out infinite; }
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+.hero h1 {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 800; color: #fff; line-height: 1.2;
+  margin-bottom: 12px;
+}
+.hero h1 em { color: #78E6A0; font-style: normal; }
+.hero-sub {
+  color: rgba(255,255,255,.92); font-size: var(--fs-body, 1.125rem); line-height: 1.6;
+  max-width: 60ch; margin: 0 auto 24px;
+}
+.earth-spin { font-size: 4rem; display: block; margin-bottom: 10px; animation: spin-earth 8s linear infinite; }
+@keyframes spin-earth { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+/* RADEC STEP PILLS in hero */
+.radec-pills {
+  display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;
+  margin-top: 8px;
+}
+.radec-pill {
+  min-height: 3rem;
+  padding: 0.65rem 1.25rem; border-radius: 50px;
+  font-size: 1.125rem; font-weight: 800;
+  cursor: pointer; transition: all .2s;
+  border: 2px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.16);
+  color: #fff;
+}
+.radec-pill:hover { background: rgba(255,255,255,.28); transform: scale(1.03); }
+.radec-pill.rp-active { background: #FFFDF7; color: var(--text); border-color: #FFFDF7; }
+
+
+
+/* ═══ MAIN WRAPPER ═══ */
+.main { max-width: 960px; margin: 28px auto 64px; padding: 0 18px; }
+#ecoTrackerShell { max-width: 960px !important; }
+
+/* ═══ SECTION ═══ */
+.section { display: none; }
+.section.show { display: block; animation: fadeSlide .35s ease; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ STEP HEADER ═══ */
+.step-header {
+  border-radius: var(--r-lg);
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  position: relative; overflow: hidden;
+  text-align: left;
+}
+.step-header-inner { position: relative; z-index: 1; }
+.step-num-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 1rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 50px;
+  margin-bottom: 12px;
+}
+.step-header h2 {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(1.5rem, 3.2vw, 1.85rem); font-weight: 800; line-height: 1.25;
+  margin-bottom: 10px;
+}
+.step-header p { font-size: var(--fs-body, 1.125rem); line-height: 1.6; opacity: .95; max-width: 60ch; text-align: left; }
+.step-header-bg {
+  position: absolute; right: -20px; top: -20px;
+  font-size: 7rem; opacity: .12; user-select: none; line-height: 1;
+}
+
+/* READ colors */
+.sh-read { background: linear-gradient(135deg, var(--c-read-d), var(--c-read)); color: #fff; }
+.sh-read .step-num-badge { background: rgba(255,255,255,.2); color: #fff; }
+
+/* ANSWER colors */
+.sh-answer { background: linear-gradient(135deg, var(--c-answer-d), var(--c-answer)); color: #fff; }
+.sh-answer .step-num-badge { background: rgba(255,255,255,.2); color: #fff; }
+
+/* DISCUSS colors */
+.sh-discuss { background: linear-gradient(135deg, var(--c-discuss-d), var(--c-discuss)); color: #fff; }
+.sh-discuss .step-num-badge { background: rgba(255,255,255,.2); color: #fff; }
+
+/* EXPLAIN colors */
+.sh-explain { background: linear-gradient(135deg, var(--c-explain-d), var(--c-explain)); color: #fff; }
+.sh-explain .step-num-badge { background: rgba(255,255,255,.2); color: #fff; }
+
+/* CREATE colors */
+.sh-create { background: linear-gradient(135deg, var(--c-create-d), var(--c-create)); color: #fff; }
+.sh-create .step-num-badge { background: rgba(255,255,255,.2); color: #fff; }
+
+
+
+/* ═══ NAV BTNS ═══ */
+.step-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 0.75rem; flex-wrap: wrap;
+  margin-top: 26px; padding-top: 22px;
+  border-top: 2px solid var(--border);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 3.25rem; min-width: 3.25rem;
+  padding: 0.75rem 1.5rem; border-radius: 14px;
+  border: none; cursor: pointer;
+  font-family: 'Nunito', 'Quicksand', sans-serif; font-size: 1.125rem; font-weight: 800;
+  transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.btn-prev { background: #F1F5F9; color: var(--text); border: 2px solid #CBD5E1; }
+.btn-prev:hover { background: #E2E8F0; transform: scale(1.02); }
+.btn-next { background: var(--c-read); color: #fff; box-shadow: 0 5px 14px rgba(2,132,199,.28); }
+.btn-next:hover { transform: scale(1.03); }
+.btn-read    { --nc: var(--c-read);    background:var(--c-read);    }
+.btn-answer  { --nc: var(--c-answer);  background:var(--c-answer);  }
+.btn-discuss { --nc: var(--c-discuss); background:var(--c-discuss); }
+.btn-explain { --nc: var(--c-explain); background:var(--c-explain); }
+.btn-create  { --nc: var(--c-create);  background:var(--c-create);  }
+
+
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width:560px){
+  .infografis { grid-template-columns: 1fr 1fr; }
+  .achievement-grid { grid-template-columns: repeat(3,1fr); }
+  .step-header { padding: 18px 20px; }
+  .step-header h2 { font-size: 1.3rem; }
+  .tracker-steps .t-label { display: none; }
+}

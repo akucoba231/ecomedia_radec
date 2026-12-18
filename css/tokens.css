@@ -1,0 +1,125 @@
+/**
+ * EcoMedia RADEC - Design Tokens & Global Resets
+ */
+
+/* ═══════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════ */
+:root {
+  font-size: 16px; /* Basis standar browser 1rem = 16px */
+
+  /* Warna Tahapan RADEC — Cerah, Harmonis & Kontras Tinggi (WCAG AA/AAA) */
+  --c-read:    #0284C7;  --c-read-l:   #E0F2FE;  --c-read-d:   #0C4A6E;
+  --c-answer:  #7C3AED;  --c-answer-l: #F3E8FF;  --c-answer-d: #4C1D95;
+  --c-discuss: #D97706;  --c-discuss-l:#FEF3C7;  --c-discuss-d:#78350F;
+  --c-explain: #16A34A;  --c-explain-l:#DCFCE7;  --c-explain-d:#14532D;
+  --c-create:  #E11D48;  --c-create-l: #FFE4E6;  --c-create-d: #881337;
+
+  /* Permukaan Hangat Ramah Mata Anak SD (hindari putih murni & hitam pekat) */
+  --bg:        #FFFDF7;
+  --bg-soft:   #F8F9FA;
+  --card:      #FFFDFB;
+  --border:    #D8E8DC;
+  --text:      #1E293B;
+  --text2:     #2D3F36;
+  --text3:     #475569;
+  --shadow:    0 4px 18px rgba(30,41,59,.08);
+  --shadow-lg: 0 8px 32px rgba(30,41,59,.12);
+  --r:         18px;
+  --r-lg:      24px;
+
+  /* Skala Tipografi & Touch Target Ramah Siswa SD */
+  --fs-body:   1.125rem; /* 18px mobile */
+  --fs-label:  1rem;     /* 16px minimal label/keterangan */
+  --fs-h3:     1.5rem;   /* 24px */
+  --fs-h2:     1.75rem;  /* 28px */
+  --fs-h1:     clamp(2rem, 4.5vw, 2.5rem); /* 32px–40px */
+  --lh-body:   1.6;
+  --touch-min: 3rem;     /* 48px */
+  --touch-lg:  3.5rem;   /* 56px */
+  --btn-gap:   0.75rem;  /* 12px */
+}
+@media (min-width: 768px) {
+  :root {
+    --fs-body: 1.25rem;  /* 20px tablet & laptop */
+  }
+}
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', 'Quicksand', sans-serif;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════
+   ECOMEDIA APP SHELL — WELCOME + HOME
+═══════════════════════════════════ */
+:root{
+  --eco-ink:#10351f; --eco-green:#16a34a; --eco-green2:#78e6a0;
+  --eco-blue:#0284c7; --eco-sand:#fff8df;
+}
+body.eco-locked { overflow-x:hidden; overflow-y: auto;}
+.eco-hidden { display:none !important; }
+
+.eco-screen{
+  min-height:100vh; width:100%; position:relative; overflow:hidden;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(120,230,160,.24), transparent 24%),
+    radial-gradient(circle at 92% 18%, rgba(75,184,232,.22), transparent 27%),
+    linear-gradient(145deg,#f4fff7 0%,#edf9ff 54%,#fffdf7 100%);
+}
+#ecoLegacyFooter {
+  font-size: 1rem !important;
+  color: var(--text3) !important;
+  line-height: 1.6 !important;
+}
+.eco-page-owner-footer {
+  text-align: center;
+  padding: 20px 24px 8px;
+  margin-top: 20px;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  color: var(--text3, #334155);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.eco-page-owner-footer.on-map {
+  max-width: 960px;
+  margin: 24px auto 0;
+}
+.eco-owner-credit {
+  margin-top: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* Standar tinggi & batas pertumbuhan semua textarea (Opsi 6A: min 200px, maks +1 line-height) */
+textarea {
+  min-height: 200px;
+  max-height: calc(200px + 1.6em);
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+/* Prinsip Bagian C: Kontras WCAG AA >= 4.5:1 untuk placeholder & indikator fokus aksesibel */
+input::placeholder,
+textarea::placeholder {
+  color: #475569;
+  opacity: 1;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #0369A1;
+  outline-offset: 2px;
+}

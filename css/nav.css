@@ -1,0 +1,197 @@
+/**
+ * EcoMedia RADEC - Navigation Elements & Tracker
+ */
+
+/* ═══ RADEC TRACKER ═══ */
+.tracker-wrap {
+  max-width: 960px; margin: 0 auto;
+  background: var(--card);
+  border-radius: 0 0 22px 22px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+  border-top: 0;
+}
+.tracker-steps {
+  display: flex; gap: 0; align-items: center;
+}
+.t-step {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  position: relative;
+  cursor: pointer;
+}
+.t-step::after {
+  content: '';
+  position: absolute; top: 24px; left: 50%; right: -50%;
+  height: 4px; background: #D8E8DC; z-index: 0;
+}
+.t-step:last-child::after { display: none; }
+.t-step.t-done::after   { background: var(--step-c); }
+.t-step.t-active::after { background: #D8E8DC; }
+
+.t-circle {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: #F0F5F1; border: 2.5px solid #CBD5E1;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.25rem; color: var(--text3);
+  z-index: 1; transition: all .3s;
+}
+.t-step.t-active .t-circle {
+  background: var(--step-c);
+  border-color: var(--step-c);
+  color: #fff;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--step-c) 22%, transparent);
+}
+.t-step.t-done .t-circle {
+  background: var(--step-c);
+  border-color: var(--step-c);
+  color: #fff;
+}
+.t-label {
+  font-size: 1rem; font-weight: 800; margin-top: 8px;
+  color: var(--text3); text-align: center;
+  transition: color .3s;
+}
+.t-step.t-active .t-label { color: var(--step-c); }
+.t-step.t-done  .t-label  { color: var(--step-c); }
+
+
+
+/* GLOBAL LEARNING NAV */
+#ecoGlobalNav{position:sticky;top:0;z-index:60;background:rgba(255,253,247,.96);backdrop-filter:blur(12px);border-bottom:2px solid #d8e8dc;box-shadow:0 3px 14px rgba(30,41,59,.07)}
+.eco-nav-inner{max-width:1100px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:0.75rem;overflow-x:auto;scrollbar-width:none}
+.eco-nav-inner::-webkit-scrollbar{display:none}
+.eco-nav-home,.eco-nav-step{white-space:nowrap;min-height:3rem;display:inline-flex;align-items:center;justify-content:center;border:2px solid #cbd5e1;background:#FFFDFB;border-radius:14px;padding:0.6rem 1rem;font:800 1.05rem 'Nunito','Quicksand',sans-serif;cursor:pointer;color:#1E293B;transition:transform .15s ease,background-color .2s ease}
+.eco-nav-home{background:#14532D;color:#fff;border-color:#14532D}
+.eco-nav-home:hover,.eco-nav-step:hover{transform:scale(1.03)}
+.eco-nav-step.active{background:var(--nc);color:#fff;border-color:var(--nc)}
+.eco-student-mini{margin-left:auto;font-size:1rem;font-weight:800;color:#1E293B;white-space:nowrap;padding-left:8px}
+.eco-personal-greet{max-width:960px;margin:14px auto -12px;padding:0 18px}
+.eco-personal-greet div{background:#FFFDFB;border:2px solid #d8e8dc;border-radius:14px;padding:12px 16px;font-size:1.125rem;font-weight:800;color:#14532D;box-shadow:0 2px 10px rgba(30,41,59,.05);text-align:left}
+.eco-back-home{display:inline-flex;align-items:center;gap:6px;min-height:3rem;margin:0 0 14px;border:2px solid #cbd5e1;background:#FFFDFB;border-radius:14px;padding:0.6rem 1.1rem;font:800 1.05rem 'Nunito','Quicksand',sans-serif;color:#1E293B;cursor:pointer}
+
+@media(max-width:900px){.eco-menu-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.eco-welcome-wrap{grid-template-columns:1fr;padding-top:25px}.eco-welcome-copy{text-align:center}.eco-welcome-copy .lead{margin:auto}.eco-badges{justify-content:center}.eco-orbit{width:min(300px,70vw);margin-top:12px}.eco-login-card{max-width:560px;width:100%;margin:0 auto}.eco-menu-grid{grid-template-columns:repeat(2,1fr)}.eco-info-grid{grid-template-columns:1fr}.eco-start-banner{align-items:flex-start;flex-direction:column}.eco-student-mini{display:none}}
+@media(max-width:480px){.eco-welcome-wrap{padding:18px 14px 30px}.eco-login-card{padding:22px 18px;border-radius:22px}.eco-welcome-copy h1{font-size:2.25rem}.eco-orbit{width:240px}.eco-earth{font-size:7.5rem}.eco-orbit-tag{font-size:.61rem;padding:5px 7px}.eco-menu-grid{grid-template-columns:1fr}.eco-menu-card{min-height:0}.eco-home-main{padding:0 12px}.eco-progress-card{padding:16px}.eco-home-hero{padding-left:16px;padding-right:16px}}
+
+
+
+
+
+/* ═══ NAVIGASI ANTAR HALAMAN · PEMBUKA → ORIENTASI → LEARNING JOURNEY ═══ */
+.eco-page-nav-top{
+  display:flex;
+  align-items:center;
+  gap:0.75rem;
+}
+.eco-page-back,.eco-page-next,.eco-map-next{
+  min-height:3rem;
+  border-radius:14px;
+  padding:0.65rem 1.25rem;
+  font:800 1.05rem 'Nunito','Quicksand',sans-serif;
+  cursor:pointer;
+  transition:.18s ease;
+}
+.eco-page-back{
+  border:2px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.14);
+  color:#fff;
+}
+.eco-page-next{
+  border:2px solid #FFFDF7;
+  background:#FFFDF7;
+  color:#14532D;
+}
+.eco-page-back:hover,.eco-page-next:hover,.eco-map-next:hover{
+  transform:scale(1.03);
+}
+.eco-home-card-cta{
+  flex-wrap:wrap;
+}
+.eco-home-cta-actions{
+  display:flex;
+  gap:0.75rem;
+  align-items:center;
+  margin-left:auto;
+}
+.eco-home-card-cta .eco-home-cta-actions button{
+  border:0;
+  min-height:3.5rem;
+  border-radius:14px;
+  padding:0.8rem 1.5rem;
+  font:inherit;
+  font-size:1.125rem;
+  font-weight:800;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform .15s ease;
+}
+.eco-home-card-cta .eco-home-cta-actions button:hover{transform:scale(1.03)}
+.eco-home-card-cta .eco-home-cta-actions .secondary{
+  background:#eef5f0;
+  color:#14532D;
+  border:2px solid #bbf7d0;
+  box-shadow:none;
+}
+.eco-home-card-cta .eco-home-cta-actions .primary{
+  background:linear-gradient(90deg,#16a34a 0%,#0284c7 100%);
+  color:#fff;
+  box-shadow:0 10px 20px rgba(2,132,199,.22);
+}
+.eco-map-top{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:0.75rem;
+}
+.eco-map-top .eco-logo{
+  text-align:center;
+}
+.eco-map-next{
+  border:2px solid #15803d;
+  background:#16a34a;
+  color:#fff;
+}
+.eco-map-page-nav{
+  display:flex;
+  justify-content:space-between;
+  gap:0.75rem;
+  margin:22px 0 6px;
+}
+.eco-map-page-nav button{
+  border:0;
+  min-height:3.5rem;
+  border-radius:14px;
+  padding:0.8rem 1.5rem;
+  font:inherit;
+  font-size:1.125rem;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .15s ease;
+}
+.eco-map-page-nav button:hover{transform:scale(1.03)}
+.eco-map-page-nav .secondary{
+  background:#FFFDFB;
+  color:#1E293B;
+  border:2px solid #cbd5e1;
+}
+.eco-map-page-nav .primary{
+  margin-left:auto;
+  background:linear-gradient(90deg,#16a34a,#0284c7);
+  color:#fff;
+  box-shadow:0 10px 20px rgba(2,132,199,.2);
+}
+@media(max-width:720px){
+  .eco-home-top{align-items:flex-start}
+  .eco-page-nav-top{flex-direction:column;align-items:stretch}
+  .eco-page-back,.eco-page-next{font-size:1rem;padding:0.65rem 1rem}
+  .eco-home-card-cta{align-items:stretch}
+  .eco-home-cta-actions{width:100%;margin-left:0;flex-direction:column;align-items:stretch;flex-wrap:wrap}
+  .eco-home-card-cta .eco-home-cta-actions button{width:100%;white-space:normal}
+  .eco-map-top{grid-template-columns:1fr 1fr}
+  .eco-map-top .eco-logo{grid-column:1/-1;grid-row:1;text-align:center}
+  .eco-map-back{grid-column:1;grid-row:2}
+  .eco-map-next{grid-column:2;grid-row:2}
+  .eco-map-page-nav{flex-direction:column}
+  .eco-map-page-nav .primary{margin-left:0}
+}

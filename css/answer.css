@@ -1,0 +1,273 @@
+/**
+ * EcoMedia RADEC - ANSWER Stage Styles (Pre-learning Questions)
+ */
+
+/* ═══ ANSWER SECTION ═══ */
+.question-set { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+.q-item {
+  border-radius: 14px; padding: 20px;
+  background: var(--c-answer-l);
+  border: 1.5px solid #D8AAF0;
+}
+.q-num {
+  display: inline-block; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--c-answer); color: #fff;
+  font-size: .8rem; font-weight: 800; text-align: center; line-height: 28px;
+  margin-bottom: 8px; flex-shrink: 0;
+}
+.q-text { font-size: .92rem; font-weight: 700; color: var(--c-answer-d); margin-bottom: 10px; }
+.q-hint { font-size: .78rem; color: var(--text3); font-style: italic; margin-bottom: 10px; }
+.q-options { display: flex; flex-direction: column; gap: 8px; }
+.q-opt {
+  padding: 10px 14px; border-radius: 10px;
+  border: 1.5px solid #C78FE8;
+  background: #fff; cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-size: .86rem; font-weight: 600; color: var(--text);
+  text-align: left; transition: all .2s;
+}
+.q-opt:hover:not(:disabled) { background: var(--c-answer-l); border-color: var(--c-answer); }
+.q-opt.correct { background: #DCFCE7; border-color: #15803D; color: #14532D; }
+.q-opt.wrong   { background: #FDDEDE; border-color: #DC2626; color: #7F1212; }
+.q-opt:disabled { cursor: default; }
+.q-fb {
+  border-radius: 10px; padding: 10px 14px; font-size: .82rem; font-weight: 600;
+  margin-top: 8px; display: none; line-height: 1.6;
+}
+.q-fb.show.ok  { display: block; background:#DCFCE7; color:#14532D; border-left: 3px solid #15803D; }
+.q-fb.show.no  { display: block; background:#FDDEDE; color:#7F1212; border-left: 3px solid #DC2626; }
+
+.answer-score-bar {
+  background: var(--c-answer-l);
+  border-radius: 12px; padding: 16px; margin-top: 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.score-label { font-size: .82rem; font-weight: 700; color: var(--c-answer-d); }
+.score-bar-bg { flex:1; height: 12px; background: #E5D0F8; border-radius: 99px; overflow: hidden; }
+.score-bar-fill { height:100%; background: var(--c-answer); border-radius: 99px; transition: width .5s ease; width:0%; }
+.score-val { font-weight: 800; color: var(--c-answer); min-width: 36px; }
+
+.q-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.q-head .q-num { margin-bottom: 0; }
+.q-tag {
+  display: inline-block; font-size: .66rem; font-weight: 800; letter-spacing: .03em;
+  text-transform: uppercase; background: var(--c-answer); color: #fff;
+  padding: 4px 10px; border-radius: 99px;
+}
+.q-lvl {
+  display: inline-block; font-size: .66rem; font-weight: 800;
+  background: #fff; color: var(--c-answer-d); border: 1.5px solid #C78FE8;
+  padding: 3px 9px; border-radius: 99px;
+}
+.q-dim {
+  display: inline-block; font-size: .66rem; font-weight: 800;
+  background: #fff; color: var(--c-answer-d); border: 1.5px dashed #C78FE8;
+  padding: 3px 9px; border-radius: 99px;
+}
+.q-stim {
+  background: #fff; border: 1.5px solid #E3CBF5; border-left: 4px solid var(--c-answer);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;
+  font-size: .84rem; font-weight: 500; color: var(--text2); line-height: 1.7;
+}
+.q-stim p { margin: 0 0 8px; }
+.q-stim p:last-child { margin-bottom: 0; }
+.q-stim .flow { font-weight: 700; color: var(--c-answer-d); }
+.q-stim table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .76rem; }
+.q-stim th, .q-stim td { border: 1px solid #E3CBF5; padding: 7px 9px; text-align: left; vertical-align: top; }
+.q-stim th { background: var(--c-answer-l); color: var(--c-answer-d); font-weight: 800; }
+
+
+
+/* ═══════════════════════════════════════════════════════
+   ANSWER · RADEC PRE-LEARNING REVISION
+   ═══════════════════════════════════════════════════════ */
+.answer-hero-rev{
+  background:
+    radial-gradient(circle at 88% 20%,rgba(255,255,255,.2) 0 4%,transparent 4.5%),
+    radial-gradient(circle at 78% 70%,rgba(255,255,255,.12) 0 7%,transparent 7.5%),
+    linear-gradient(135deg,#3155b7,#4f46a8 56%,#71369a);
+}
+.ans-radec-instruction{
+  display:flex;gap:14px;align-items:flex-start;
+  background:linear-gradient(135deg,#F5F3FF,#FFFDFB);
+  border:2px solid #C4B5FD;border-left:6px solid var(--c-answer);
+  border-radius:16px;padding:18px 20px;margin-bottom:16px;
+  box-shadow:0 4px 16px rgba(124,58,237,.07);
+}
+.ans-ri-icon{
+  flex:0 0 46px;height:46px;border-radius:12px;
+  display:grid;place-items:center;background:#FFFDFB;
+  font-size:1.5rem;box-shadow:0 3px 10px rgba(124,58,237,.14)
+}
+.ans-radec-instruction strong{color:var(--c-answer-d);font-size:1.25rem}
+.ans-radec-instruction p{font-size:var(--fs-body, 1.125rem);line-height:1.6;color:var(--text);margin:6px 0 0;max-width:60ch;text-align:left}
+
+.ans-purpose-card{
+  background:#FFFDFB;border:1.5px solid #DDD6FE;border-radius:18px;
+  padding:18px 20px;margin-bottom:16px;box-shadow:0 5px 18px rgba(124,58,237,.06)
+}
+.ans-purpose-title{font-size:1.2rem;font-weight:800;color:var(--c-answer-d);margin-bottom:12px}
+.ans-purpose-flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.ans-purpose-flow>div{
+  flex:1;min-width:120px;text-align:center;background:#F5F3FF;
+  border:1.5px solid #DDD6FE;border-radius:14px;padding:12px 10px
+}
+.ans-purpose-flow span{display:block;font-size:1.45rem;margin-bottom:4px}
+.ans-purpose-flow b{display:block;font-size:1.05rem;color:#4C1D95}
+.ans-purpose-flow small{display:block;font-size:1rem;color:var(--text2);margin-top:4px;line-height:1.45}
+.ans-purpose-flow i{align-self:center;font-style:normal;color:#7C3AED;font-weight:900;font-size:1.2rem}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ═══ ANSWER ESAI INTERAKTIF · REV ESAI ═══ */
+.ans-essay-instruction{background:#F5F3FF;border:2px solid #C4B5FD;border-left:6px solid var(--c-answer);border-radius:14px;padding:16px 18px;margin-bottom:16px;color:var(--c-answer-d);font-size:var(--fs-body, 1.125rem);line-height:1.6;text-align:left}
+
+.ans-progress-card{background:#FFFDFB;border:1.5px solid #DDD6FE;border-radius:16px;padding:16px 20px;margin-bottom:18px}
+.ans-progress-row{display:flex;justify-content:space-between;gap:12px;color:var(--c-answer-d);font-size:1.125rem;font-weight:800}
+.ans-progress-bg{height:12px;background:#EDE9FE;border-radius:99px;overflow:hidden;margin:10px 0}
+#ansEssayProgressFill{height:100%;width:0;background:linear-gradient(90deg,#9333EA,#7C3AED);border-radius:99px;transition:width .3s}
+.ans-progress-card small{font-size:1rem;color:var(--text2);line-height:1.5}
+.ans-material-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 14px}
+.ans-mat-btn{border:2px solid #C4B5FD;background:#FFFDFB;color:var(--c-answer-d);border-radius:14px;min-height:var(--touch-min, 3rem);padding:12px 8px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;transition:.2s}
+.ans-mat-btn small{display:block;font-size:1rem;font-weight:700;margin-top:4px;opacity:.9}
+.ans-mat-btn.active{background:var(--c-answer);border-color:var(--c-answer);color:#fff;box-shadow:0 5px 15px rgba(124,58,237,.24);transform:translateY(-1px)}
+.ans-material-title{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#F5F3FF,#FFFDFB);border:1.5px solid #DDD6FE;border-radius:14px;padding:14px 18px;margin-bottom:16px;color:var(--c-answer-d);font-size:1.125rem;line-height:1.5}
+.ans-read-back{border:2px solid #93C5FD;border-radius:12px;background:#FFFDFB;color:var(--c-read-d);min-height:var(--touch-min, 3rem);padding:10px 16px;font:inherit;font-size:1rem;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform .15s ease}
+.ans-read-back:hover,.ans-read-back:focus-visible{transform:scale(1.03);background:#EFF6FF}
+.ans-essay-card{position:relative;background:#FFFDFB;border:2px solid #DDD6FE;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 16px rgba(124,58,237,.07)}
+.ans-essay-card.done{border-color:#4ADE80}.ans-essay-card.done::after{content:"✓ Tersimpan";position:absolute;right:14px;top:14px;background:#DCFCE7;color:#14532D;border-radius:99px;padding:5px 12px;font-size:1rem;font-weight:800}
+.ans-q-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ans-q-no{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--c-answer);color:#fff;font-weight:800;font-size:1.1rem}
+.ans-q-chip{background:#EDE9FE;color:var(--c-answer-d);padding:5px 12px;border-radius:99px;font-size:1rem;font-weight:800}
+.ans-q-chip.green{background:#DCFCE7;color:#14532D}
+.ans-stimulus{background:#F5F3FF;border-left:5px solid #8B5CF6;border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:var(--fs-body, 1.125rem);line-height:1.6;color:var(--text);text-align:left}
+.ans-question{font-size:1.25rem;font-weight:800;color:var(--c-answer-d);line-height:1.55;margin-bottom:14px;text-align:left;max-width:60ch}
+.ans-textarea{width:100%;min-height:200px;max-height:calc(200px + 1.6em);overflow-y:auto;border:2px solid #C4B5FD;border-radius:14px;padding:14px 16px;font-family:'Nunito',sans-serif;font-size:var(--fs-body, 1.125rem);line-height:1.6;color:var(--text);resize:vertical;background:#FFFDF7}
+.ans-textarea:focus{outline:none;border-color:var(--c-answer);background:#FFFDFB;box-shadow:0 0 0 4px rgba(124,58,237,.14)}
+.ans-save-note{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;color:var(--text2);font-size:1rem}
+.ans-save-status{font-weight:800;color:#334155}
+.ans-save-status.info{color:#0369A1}
+.ans-save-status.ok{color:#15803D}
+.ans-save-status.warn{color:#B45309}
+.ans-save-status.error{color:#B91C1C}
+
+/* ─── SELF-CHECK: TINGKAT KEYAKINAN (RADIO PILL) & FLAG DISCUSS ─── */
+.ans-selfcheck{
+  margin-top:16px;padding:16px 18px;border-radius:16px;
+  background:#F8FAFF;border:2px dashed #A5B4FC;
+}
+.ans-selfcheck-title{font-size:1.0625rem;font-weight:800;color:#3730A3;margin-bottom:12px}
+.ans-confidence-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ans-confidence-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:var(--touch-min, 3rem);
+  border:2px solid #CBD5E1;background:#FFFDFB;color:#334155;border-radius:999px;
+  padding:10px 18px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;
+  transition:all .18s ease;user-select:none;
+}
+.ans-radio-circle{
+  width:18px;height:18px;border-radius:50%;border:2px solid #64748B;
+  background:#fff;display:inline-block;flex-shrink:0;transition:all .18s ease;
+}
+.ans-confidence-btn:hover{border-color:#6366F1;background:#F1F5F9}
+
+/* Status Aktif Radio Pill - Kontras Jelas */
+.ans-confidence-btn.active{
+  transform:scale(1.02);box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.ans-confidence-btn.active .ans-radio-circle{
+  background:currentColor;border-color:currentColor;box-shadow:inset 0 0 0 3px #fff;
+}
+.ans-confidence-btn.active.low{
+  background:#FFF7ED;border-color:#EA580C;color:#9A3412;
+  box-shadow:0 0 0 3px rgba(234,88,12,.18);
+}
+.ans-confidence-btn.active.mid{
+  background:#EFF6FF;border-color:#2563EB;color:#1E40AF;
+  box-shadow:0 0 0 3px rgba(37,99,235,.18);
+}
+.ans-confidence-btn.active.high{
+  background:#F0FDF4;border-color:#16A34A;color:#14532D;
+  box-shadow:0 0 0 3px rgba(22,163,74,.18);
+}
+
+/* Status Flag Discuss - Desain Dipertahankan, Tampilan Jelas True / False */
+.ans-discuss-flag{
+  display:flex;align-items:center;gap:10px;
+  min-height:var(--touch-min, 3rem);
+  border-radius:14px;padding:12px 16px;font:inherit;font-size:1.05rem;
+  cursor:pointer;transition:all .2s ease;user-select:none;
+  background:#F8FAFC;border:2px dashed #94A3B8;color:#334155;font-weight:700;
+}
+.ans-discuss-flag:hover{background:#F1F5F9;border-color:#64748B}
+.ans-discuss-flag .flag-box{
+  width:24px;height:24px;border-radius:7px;border:2px solid #64748B;
+  background:#fff;display:grid;place-items:center;font-size:1rem;
+  color:transparent;font-weight:900;transition:all .18s ease;flex-shrink:0;
+}
+.ans-discuss-flag.active{
+  background:#FEF3C7;border:2px solid #D97706;color:#78350F;font-weight:800;
+  box-shadow:0 3px 10px rgba(217,119,6,.16);
+}
+.ans-discuss-flag.active .flag-box{
+  background:#D97706;border-color:#B45309;color:#fff;
+}
+
+/* ─── KARTU AKSI & TOMBOL PERIKSA JAWABAN (KANAN BAWAH) ─── */
+.ans-card-actions{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  margin-top:16px;padding-top:14px;border-top:1.5px solid #E2E8F0;flex-wrap:wrap;
+}
+.ans-nlp-result-box{flex:1;min-width:200px}
+.ans-nlp-placeholder{font-size:1rem;color:#475569;font-style:italic}
+.ans-nlp-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;
+  border-radius:12px;font-size:1rem;font-weight:800;
+}
+.ans-nlp-badge.good{background:#DCFCE7;border:1.5px solid #86EFAC;color:#14532D}
+.ans-nlp-badge.medium{background:#E0F2FE;border:1.5px solid #93C5FD;color:#0C4A6E}
+.ans-nlp-badge.low{background:#FFEDD5;border:1.5px solid #FDBA74;color:#9A3412}
+.ans-badge-ico{font-size:1.15rem}
+.ans-badge-time{font-size:1rem;opacity:.85;margin-left:4px}
+
+.btn-periksa-jawaban{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;
+  min-height:var(--touch-min, 3rem);
+  background:linear-gradient(135deg,#7C3AED,#9333EA);color:#fff;
+  padding:12px 22px;font:inherit;font-size:1.125rem;font-weight:800;cursor:pointer;
+  box-shadow:0 4px 12px rgba(124,58,237,.26);transition:all .2s ease;
+  margin-left:auto;white-space:nowrap;
+}
+.btn-periksa-jawaban:hover:not(:disabled),.btn-periksa-jawaban:focus-visible:not(:disabled){
+  background:linear-gradient(135deg,#6D28D9,#7E22CE);
+  transform:scale(1.03);box-shadow:0 6px 16px rgba(124,58,237,.35);
+}
+.btn-periksa-jawaban:disabled{
+  opacity:.6;cursor:not-allowed;transform:none;box-shadow:none;
+}
+.btn-periksa-jawaban .btn-icon{font-size:1.15rem}
+.ans-weather-visual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.ans-weather-scene{border-radius:14px;padding:16px 12px;text-align:center;font-weight:800;font-size:1.05rem;border:1.5px solid rgba(0,0,0,.08)}
+.ans-weather-scene .ico{display:block;font-size:2.4rem;margin-bottom:6px}.ans-weather-scene.sunny{background:linear-gradient(#DDF4FF,#FFF4B8)}.ans-weather-scene.rainy{background:linear-gradient(#B9CCE0,#DDE8EF)}
+.ans-media-box{margin:0 0 14px;padding:12px;border-radius:14px;background:#FFFDFB;border:1.5px solid #CBD5E1;text-align:center;overflow:hidden}
+.ans-media-img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;margin:0 auto;border-radius:10px;object-fit:contain}
+.radec-all-answer-card .ans-stimulus{background:#FFFDF7;border-left-color:#D97706}
+.radec-all-answer-card.explain .ans-stimulus{background:#F0FDF4;border-left-color:#16A34A}
+.ans-review-box{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#ECFDF5;border:2px solid #86EFAC;border-radius:16px;padding:18px 20px;margin:18px 0}
+.ans-review-box b{color:#14532D;font-size:1.2rem}.ans-review-box p{font-size:1.05rem;color:var(--text2);margin-top:4px;line-height:1.55}
+.ans-review-box button{border:0;border-radius:14px;min-height:var(--touch-min, 3rem);background:#16A34A;color:#fff;padding:12px 20px;font:inherit;font-size:1.125rem;font-weight:800;cursor:pointer;transition:transform .15s ease, background .2s ease}
+.ans-review-box button:hover,.ans-review-box button:focus-visible{background:#15803D;transform:scale(1.03)}
+#ansIdeaContainer{margin:18px 0 8px}
+#ansIdeaContainer .read-idea-box{margin-top:0}
+@media(max-width:680px){.ans-purpose-flow{flex-direction:column}.ans-purpose-flow i{transform:rotate(90deg)}.ans-material-tabs{grid-template-columns:repeat(2,1fr)}.ans-material-title,.ans-review-box{flex-direction:column;align-items:stretch}.ans-weather-visual{grid-template-columns:1fr}.ans-media-img{max-height:260px}}
