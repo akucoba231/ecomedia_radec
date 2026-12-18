@@ -137,6 +137,7 @@
         </div>
 
         <div class="eco-open-footer">🌱 Belajar hari ini, menjaga Bumi untuk masa depan.</div>
+        <div class="eco-owner-credit">oleh Fona Fauziana, S. Pd, M.Pd - Universitas Pendidikan Indonesia</div>
       </div>
     </div>
   </div>
@@ -247,6 +248,11 @@
           <button class="primary" type="button" onclick="ecoShowMap()">LANJUT KE LEARNING JOURNEY →</button>
         </div>
       </section>
+
+      <footer class="eco-page-owner-footer">
+        <div>🌿 EcoMedia RADEC · Pembelajaran Perubahan Iklim untuk Siswa Kelas V SD</div>
+        <div class="eco-owner-credit">oleh Fona Fauziana, S. Pd, M.Pd - Universitas Pendidikan Indonesia</div>
+      </footer>
     </div>
   </div>
 </section>
@@ -283,6 +289,11 @@
       <button class="secondary" type="button" onclick="ecoShowHome()">← Kembali ke Orientasi</button>
       <button class="primary" type="button" onclick="ecoEnterLearning(0)">Mulai Tahap READ →</button>
     </div>
+
+    <footer class="eco-page-owner-footer on-map">
+      <div>🌿 EcoMedia RADEC · Pembelajaran Perubahan Iklim untuk Siswa Kelas V SD</div>
+      <div class="eco-owner-credit">oleh Fona Fauziana, S. Pd, M.Pd - Universitas Pendidikan Indonesia</div>
+    </footer>
   </main>
 </section>
 
@@ -521,6 +532,8 @@
       <button type="button" onclick="findUnansweredEssay()">🔎 Cari soal yang belum dijawab</button>
     </div>
 
+    <div id="ansIdeaContainer"></div>
+
     <div class="step-nav">
       <button class="btn btn-prev" onclick="goStep(0)">← Read</button>
       <button class="btn btn-next btn-answer" onclick="answerGoDiscuss()">Lanjut: Discuss 💬</button>
@@ -751,17 +764,17 @@
       </div>
     </div>
 
-    <!-- CREATE BAGIAN A: Memilih ide kreatif dari tahap READ (tabel keterampilan_read) -->
+    <!-- CREATE BAGIAN A: Memilih ide kreatif dari tahap ANSWER (tabel keterampilan_read) -->
     <div class="card create-idea-card" id="createCreativeIdeaCard">
-      <div class="card-title"><span class="icon">💡</span>Pilih Ide dari Tahap READ untuk Diwujudkan</div>
-      <p class="create-idea-intro">Kamu sudah mencetuskan gagasan setelah membaca materi 1–5. Sekarang, <strong>pilih satu ide yang sudah kamu tulis pada tahap READ</strong> untuk diwujudkan menjadi karya atau tindakan pro-lingkungan.</p>
+      <div class="card-title"><span class="icon">💡</span>Pilih Ide dari Tahap ANSWER untuk Diwujudkan</div>
+      <p class="create-idea-intro">Kamu sudah mencetuskan gagasan di bagian akhir materi 1–5 pada tahap ANSWER. Sekarang, <strong>pilih satu ide yang sudah kamu tulis pada tahap ANSWER</strong> untuk diwujudkan menjadi karya atau tindakan pro-lingkungan.</p>
       <label class="create-idea-question" for="createReadIdeaSelect">Ide dari materi mana yang ingin kamu wujudkan?</label>
       <select class="create-read-select" id="createReadIdeaSelect" onchange="selectReadIdeaForCreate(this.value)">
-        <option value="">— Pilih satu ide yang telah kamu tulis pada READ —</option>
+        <option value="">— Pilih satu ide yang telah kamu tulis pada ANSWER —</option>
       </select>
-      <div id="createReadIdeaPreview" class="create-read-preview placeholder" role="status" aria-live="polite">Belum ada ide yang dipilih. Isilah kolom ide di akhir bacaan READ, kemudian pilih idemu di sini.</div>
+      <div id="createReadIdeaPreview" class="create-read-preview placeholder" role="status" aria-live="polite">Belum ada ide yang dipilih. Isilah kolom ide di bagian akhir tahap ANSWER, kemudian pilih idemu di sini.</div>
       <div class="create-read-actions">
-        <button type="button" class="create-read-back" onclick="goStep(0)">📖 Kembali ke READ untuk melihat atau menulis ide</button>
+        <button type="button" class="create-read-back" onclick="goStep(1)">✏️ Kembali ke ANSWER untuk melihat atau menulis ide</button>
       </div>
       <label class="create-idea-question" for="createCreativeIdea">Bagaimana kamu akan mewujudkan ide pilihanmu?</label>
       <textarea class="create-idea-area" id="createCreativeIdea" rows="6" aria-describedby="createCreativeIdeaHint" oninput="createCreativeIdeaTouch()" placeholder="Tuliskan langkah-langkah kegiatanmu, alat/bahan yang dibutuhkan, siapa yang dapat membantu, serta manfaatnya bagi lingkungan." disabled></textarea>
@@ -769,7 +782,7 @@
         <button type="button" id="saveCreateCreativeIdeaButton" class="create-idea-save" onclick="saveCreateCreativeIdea()" disabled>💾 Simpan Rencana Perwujudanku</button>
         <span class="create-idea-msg" id="createCreativeIdeaStatus" role="status" aria-live="polite"></span>
       </div>
-      <p class="create-idea-footnote" id="createCreativeIdeaHint">Jika kamu sudah menuliskan ide pada tahap READ, pilih satu ide untuk kamu wujudkan dan tuliskan rencananya di sini. Jika belum memiliki ide, kamu dapat memilih salah satu pilihan karya di bawah. Ide yang tampil berasal dari tahap READ dan rencanamu akan disimpan ke server pembelajaran.</p>
+      <p class="create-idea-footnote" id="createCreativeIdeaHint">Jika kamu sudah menuliskan ide pada tahap ANSWER, pilih satu ide untuk kamu wujudkan dan tuliskan rencananya di sini. Jika belum memiliki ide, kamu dapat memilih salah satu pilihan karya di bawah. Ide yang tampil berasal dari tahap ANSWER dan rencanamu akan disimpan ke server pembelajaran.</p>
     </div>
 
     <!-- CREATE BAGIAN B: Pilihan karya alternatif / spontanitas -->
@@ -787,34 +800,75 @@
       <div class="create-panel show" id="cp-poster">
         <div class="poster-builder">
           <h3>🖼️ Buat Poster Iklim Digitalmu</h3>
-          <div class="pb-row">
-            <div class="pb-label">Judul Postermu:</div>
-            <input class="pb-input" type="text" id="posterTitle" placeholder="Contoh: Selamatkan Bumi dari Perubahan Iklim!">
-          </div>
-          <div class="pb-row">
-            <div class="pb-label">Pesan Utama (1–2 kalimat):</div>
-            <input class="pb-input" type="text" id="posterMsg" placeholder="Contoh: Setiap tindakan kecilmu berarti besar bagi Bumi!">
-          </div>
-          <div class="pb-row">
-            <div class="pb-label">Piliih emoji sebagai visual utama:</div>
-            <div id="posterEmojiPicker" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
-          </div>
-          <div class="pb-row">
-            <div class="pb-label">Janji/Aksimu:</div>
-            <input class="pb-input" type="text" id="posterPledge" placeholder="Contoh: Aku berjanji akan mengurangi penggunaan plastik!">
-          </div>
-          <div class="pb-row">
-            <div class="pb-label">Nama Pembuat:</div>
-            <input class="pb-input" type="text" id="posterName" placeholder="Nama &amp; Kelas">
-          </div>
-          <div class="create-partb-actions">
-            <button type="button" id="saveCreatePosterBtn" class="btn" style="background:#fff;color:#0A3D1F;font-weight:800;" onclick="generatePoster()">
-              ✨ Buat &amp; Simpan Poster!
+          <div class="poster-mode-switch" role="tablist" aria-label="Pilih cara membuat poster digital">
+            <button type="button" id="posterModeBtnBuilder" class="poster-mode-btn active" data-poster-mode="builder" role="tab" aria-selected="true" onclick="switchPosterMode('builder')">
+              🎨 Buat Poster di Aplikasi
             </button>
-            <button type="button" id="downloadCreatePosterBtn" class="create-download-btn on-dark" onclick="downloadCreateArtifact('poster')">
-              ⬇️ Unduh Poster (PNG)
+            <button type="button" id="posterModeBtnUpload" class="poster-mode-btn" data-poster-mode="upload" role="tab" aria-selected="false" onclick="switchPosterMode('upload')">
+              📤 Unggah File Poster (Gambar / PDF)
             </button>
-            <span id="createPosterStatus" class="create-partb-msg on-dark" role="status" aria-live="polite"></span>
+          </div>
+
+          <div id="posterBuilderModePane">
+            <div class="pb-row">
+              <label class="pb-label" for="posterTitle">Judul Postermu:</label>
+              <textarea class="pb-input pb-textarea pb-textarea-title" id="posterTitle" rows="2" placeholder="Contoh: Selamatkan Bumi dari Perubahan Iklim!" oninput="autoResizePosterField(this)"></textarea>
+            </div>
+            <div class="pb-row">
+              <label class="pb-label" for="posterMsg">Pesan Utama (1–2 kalimat):</label>
+              <textarea class="pb-input pb-textarea pb-textarea-msg" id="posterMsg" rows="4" placeholder="Contoh: Setiap tindakan kecilmu berarti besar bagi Bumi!" oninput="autoResizePosterField(this)"></textarea>
+            </div>
+            <div class="pb-row">
+              <div class="pb-label">Pilih emoji sebagai visual utama:</div>
+              <div id="posterEmojiPicker" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+            </div>
+            <div class="pb-row">
+              <label class="pb-label" for="posterPledge">Janji/Aksimu:</label>
+              <textarea class="pb-input pb-textarea pb-textarea-pledge" id="posterPledge" rows="3" placeholder="Contoh: Aku berjanji akan mengurangi penggunaan plastik!" oninput="autoResizePosterField(this)"></textarea>
+            </div>
+            <div class="pb-row">
+              <label class="pb-label" for="posterName">Nama Pembuat:</label>
+              <textarea class="pb-input pb-textarea pb-textarea-name" id="posterName" rows="2" placeholder="Nama &amp; Kelas" oninput="autoResizePosterField(this)"></textarea>
+            </div>
+            <div class="create-partb-actions">
+              <button type="button" id="saveCreatePosterBtn" class="btn" style="background:#fff;color:#0A3D1F;font-weight:800;" onclick="generatePoster()">
+                ✨ Buat &amp; Simpan Poster!
+              </button>
+              <button type="button" id="downloadCreatePosterBtn" class="create-download-btn on-dark" onclick="downloadCreateArtifact('poster')">
+                ⬇️ Unduh Poster (PNG)
+              </button>
+              <span id="createPosterStatus" class="create-partb-msg on-dark" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div id="posterUploadModePane" class="poster-upload-pane" style="display:none;">
+            <p class="poster-upload-intro">
+              Sudah membuat poster di luar aplikasi (misalnya di Canva, aplikasi gambar, atau foto karyamu)? Unggah file postermu di sini!
+            </p>
+            <div class="pb-row">
+              <label class="pb-label" for="posterFileInput">📎 Pilih File Poster:</label>
+              <label class="create-upload-dropzone on-dark" for="posterFileInput" id="posterUploadDropzone">
+                <input type="file" id="posterFileInput" class="create-upload-input" accept=".png,.PNG,.jpg,.JPG,.jpeg,.JPEG,.gif,.GIF,.webp,.WEBP,.pdf,.PDF,image/png,image/jpeg,image/gif,image/webp,application/pdf" onchange="handlePosterFileSelected(this)">
+                <span class="create-upload-icon" aria-hidden="true">📤</span>
+                <span class="create-upload-title">Klik di sini untuk memilih file poster</span>
+                <span class="create-upload-hint">Format: PNG, JPG, JPEG, GIF, WEBP, atau PDF · Maksimal 2 MB</span>
+              </label>
+            </div>
+
+            <div class="create-partb-actions">
+              <button type="button" id="saveCreatePosterUploadBtn" class="btn" style="background:#fff;color:#0A3D1F;font-weight:800;" onclick="saveUploadedPoster()">
+                💾 Simpan Poster Unggahan
+              </button>
+              <button type="button" id="downloadCreatePosterUploadBtn" class="create-download-btn on-dark" onclick="downloadCreateArtifact('poster')" style="display:none;">
+                ⬇️ Unduh File Poster
+              </button>
+              <button type="button" id="removePosterUploadBtn" class="create-upload-clear-btn on-dark" onclick="clearPosterUploadSelection()" style="display:none;">
+                🗑️ Hapus Pilihan
+              </button>
+              <span id="createPosterUploadStatus" class="create-partb-msg on-dark" role="status" aria-live="polite"></span>
+            </div>
+
+            <div id="posterUploadPreview" class="create-upload-preview on-dark" style="display:none;"></div>
           </div>
         </div>
 
@@ -835,14 +889,14 @@
       <div class="create-panel" id="cp-pledge">
         <div class="pledge-builder">
           <h3>📜 Buat Ikrar Lingkunganmu</h3>
-          <p style="font-size:.85rem;color:var(--c-create-d);margin-bottom:14px;">Pilih kategori aksi yang ingin kamu ikrarkan, lalu tulis ikrarmu dengan kalimat yang kuat dan penuh semangat!</p>
+          <p class="create-panel-intro">Pilih kategori aksi yang ingin kamu ikrarkan, lalu tulis ikrarmu dengan kalimat yang kuat dan penuh semangat!</p>
           <div class="pledge-cat" id="pledgeCatButtons"></div>
           <div class="pledge-area">
-            <label style="font-size:.85rem;font-weight:700;color:var(--c-create-d);display:block;margin-bottom:8px;">✍️ Tulis ikrarmu di sini:</label>
-            <textarea class="my-textarea" id="pledgeText" style="border-color:#FFC0C0;" placeholder="Contoh: Aku, _______, berjanji mulai hari ini akan membawa botol minum sendiri ke sekolah setiap hari demi mengurangi sampah plastik dan menjaga Bumi kita tetap sehat!"></textarea>
-            <input class="pb-input" type="text" id="pledgeName" placeholder="Nama &amp; Kelas" style="background:#fff;border:1.5px solid #FFC0C0;color:var(--text);margin-top:8px;border-radius:10px;padding:10px 14px;width:100%;font-family:'Nunito',sans-serif;font-size:.88rem;">
+            <label class="create-field-label" for="pledgeText">✍️ Tulis ikrarmu di sini:</label>
+            <textarea class="my-textarea create-pledge-textarea" id="pledgeText" oninput="autoResizeCreateField(this)" placeholder="Contoh: Aku, _______, berjanji mulai hari ini akan membawa botol minum sendiri ke sekolah setiap hari demi mengurangi sampah plastik dan menjaga Bumi kita tetap sehat!"></textarea>
+            <input class="pb-input create-input-light" type="text" id="pledgeName" placeholder="Nama &amp; Kelas">
             <div class="create-partb-actions">
-              <button type="button" id="saveCreatePledgeBtn" class="btn" style="background:var(--c-create);color:#fff;font-size:.88rem;" onclick="savePledgeFull()">
+              <button type="button" id="saveCreatePledgeBtn" class="btn create-save-btn-rose" onclick="savePledgeFull()">
                 📜 Buat &amp; Simpan Ikrar!
               </button>
               <button type="button" id="downloadCreatePledgeBtn" class="create-download-btn" onclick="downloadCreateArtifact('pledge')">
@@ -871,19 +925,19 @@
             <button class="mm-btn" onclick="insertTemplate('how')">Bagaimana</button>
           </div>
           <div class="mm-canvas">
-            <p style="font-size:.82rem;color:var(--text3);margin-bottom:14px;font-style:italic;">
+            <p class="create-news-lead">
               Tulis berita singkat (150–200 kata) tentang kondisi lingkungan di sekitarmu atau tentang perubahan iklim yang kamu pelajari. Gunakan pertanyaan 5W+1H!
             </p>
-            <p style="font-size:.82rem;color:var(--text3);margin-bottom:6px;font-weight:700;">📌 Panduan Berita Ecomedia yang Baik:</p>
-            <p style="font-size:.8rem;color:var(--text3);margin-bottom:14px;">1) Mulai dengan fakta (bukan opini) · 2) Cantumkan sumber data · 3) Tanyakan siapa/apa yang terdampak dan siapa yang belum terdengar · 4) Hindari kata-kata yang menakut-nakuti tanpa solusi · 5) Tambahkan satu aksi nyata yang bisa dilakukan pembaca</p>
+            <p class="create-news-guide-title">📌 Panduan Berita Ecomedia yang Baik:</p>
+            <p class="create-news-guide-text">1) Mulai dengan fakta (bukan opini) · 2) Cantumkan sumber data · 3) Tanyakan siapa/apa yang terdampak dan siapa yang belum terdengar · 4) Hindari kata-kata yang menakut-nakuti tanpa solusi · 5) Tambahkan satu aksi nyata yang bisa dilakukan pembaca</p>
             <div id="newsMsg1" class="mm-msg"></div>
             <div id="newsMsg2" class="mm-msg"></div>
             <div id="newsMsg3" class="mm-msg"></div>
             <div id="newsMsg4" class="mm-msg"></div>
             <div id="newsMsg5" class="mm-msg"></div>
-            <textarea class="my-textarea" id="newsText" style="min-height:140px;border:1.5px solid #FFC0C0;" placeholder="[JUDUL BERITA]&#10;&#10;Tulis beritamu di sini..."></textarea>
+            <textarea class="my-textarea create-pledge-textarea" id="newsText" oninput="autoResizeCreateField(this)" placeholder="[JUDUL BERITA]&#10;&#10;Tulis beritamu di sini..."></textarea>
             <div class="create-partb-actions">
-              <button type="button" id="saveCreateNewsBtn" class="btn" style="background:var(--c-create);color:#fff;font-size:.88rem;" onclick="saveNews()">
+              <button type="button" id="saveCreateNewsBtn" class="btn create-save-btn-rose" onclick="saveNews()">
                 📰 Simpan &amp; Publikasikan Berita!
               </button>
               <button type="button" id="downloadCreateNewsBtn" class="create-download-btn" onclick="downloadCreateArtifact('news')">
@@ -897,28 +951,45 @@
 
       <!-- AKSI SAHABAT BUMI -->
       <div class="create-panel" id="cp-action">
-        <div class="pledge-builder" style="background:linear-gradient(135deg,#F0FDF4,#ECFEFF);border:1.5px solid #86EFAC;">
-          <h3 style="color:#14532D;">🌱 Proyek Aksi Sahabat Bumi</h3>
-          <p style="font-size:.85rem;color:#31543A;line-height:1.7;margin-bottom:16px;">Pilih satu masalah lingkungan yang benar-benar ada di rumah, sekolah, atau gampongmu. <strong>Buatlah satu aksi sederhana yang bisa kamu lakukan untuk membantu mengatasi masalah tersebut. Gunakan ide yang telah kamu pilih dari tahap READ di bagian atas. Contoh di bawah hanya membantu pelaksanaan.</strong> Lakukan aksimu, lalu catat bukti kegiatan dan perubahan yang kamu lihat.</p>
+        <div class="pledge-builder create-action-builder">
+          <h3>🌱 Proyek Aksi Sahabat Bumi</h3>
+          <p class="create-panel-intro create-action-intro">Pilih satu masalah lingkungan yang benar-benar ada di rumah, sekolah, atau gampongmu. <strong>Buatlah satu aksi sederhana yang bisa kamu lakukan untuk membantu mengatasi masalah tersebut. Gunakan ide yang telah kamu pilih dari tahap ANSWER di bagian atas. Contoh di bawah hanya membantu pelaksanaan.</strong> Lakukan aksimu, lalu catat bukti kegiatan dan perubahan yang kamu lihat.</p>
           <div class="pledge-cat" id="ecoActionCats"></div>
-          <div class="pledge-area" style="border-color:#86EFAC;">
-            <div class="pb-row"><label class="pb-label" style="color:#14532D;">1. Masalah yang kulihat</label><textarea class="my-textarea" id="actionProblem" placeholder="Contoh: Banyak lembar kosong pada buku semester lalu dibuang dan siswa membeli buku baru."></textarea></div>
-            <div class="pb-row"><label class="pb-label" style="color:#14532D;">2. Mengapa masalah ini penting?</label><textarea class="my-textarea" id="actionWhy" placeholder="Jelaskan hubungan tindakan tersebut dengan penggunaan sumber daya, sampah, energi, atau lingkungan."></textarea></div>
-            <div class="pb-row"><label class="pb-label" style="color:#14532D;">3. Aksi yang kupilih</label><textarea class="my-textarea" id="actionPlan" placeholder="Contoh: Menggunakan kembali buku yang masih memiliki halaman kosong untuk catatan latihan."></textarea></div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
-              <div class="pb-row"><label class="pb-label" style="color:#14532D;">Tempat</label><input class="pb-input" id="actionPlace" style="background:#fff;color:var(--text);border-color:#86EFAC;" placeholder="Rumah / sekolah / gampong"></div>
-              <div class="pb-row"><label class="pb-label" style="color:#14532D;">Waktu</label><input class="pb-input" id="actionWhen" style="background:#fff;color:var(--text);border-color:#86EFAC;" placeholder="Contoh: mulai Senin ini"></div>
-              <div class="pb-row"><label class="pb-label" style="color:#14532D;">Siapa yang membantu?</label><input class="pb-input" id="actionHelper" style="background:#fff;color:var(--text);border-color:#86EFAC;" placeholder="Teman / keluarga / guru"></div>
+          <div class="pledge-area create-action-area">
+            <div class="pb-row"><label class="pb-label" for="actionProblem">1. Masalah yang kulihat</label><textarea class="my-textarea" id="actionProblem" oninput="autoResizeCreateField(this)" placeholder="Contoh: Banyak lembar kosong pada buku semester lalu dibuang dan siswa membeli buku baru."></textarea></div>
+            <div class="pb-row"><label class="pb-label" for="actionWhy">2. Mengapa masalah ini penting?</label><textarea class="my-textarea" id="actionWhy" oninput="autoResizeCreateField(this)" placeholder="Jelaskan hubungan tindakan tersebut dengan penggunaan sumber daya, sampah, energi, atau lingkungan."></textarea></div>
+            <div class="pb-row"><label class="pb-label" for="actionPlan">3. Aksi yang kupilih</label><textarea class="my-textarea" id="actionPlan" oninput="autoResizeCreateField(this)" placeholder="Contoh: Menggunakan kembali buku yang masih memiliki halaman kosong untuk catatan latihan."></textarea></div>
+            <div class="create-action-grid">
+              <div class="pb-row"><label class="pb-label" for="actionPlace">Tempat</label><input class="pb-input create-input-light create-action-input" id="actionPlace" placeholder="Rumah / sekolah / gampong"></div>
+              <div class="pb-row"><label class="pb-label" for="actionWhen">Waktu</label><input class="pb-input create-input-light create-action-input" id="actionWhen" placeholder="Contoh: mulai Senin ini"></div>
+              <div class="pb-row"><label class="pb-label" for="actionHelper">Siapa yang membantu?</label><input class="pb-input create-input-light create-action-input" id="actionHelper" placeholder="Teman / keluarga / guru"></div>
             </div>
-            <div class="pb-row"><label class="pb-label" style="color:#14532D;">4. Bukti tindakan</label><textarea class="my-textarea" id="actionEvidence" placeholder="Tuliskan bukti: catatan sebelum-sesudah, jumlah sampah yang berkurang, tanda tangan guru/orang tua, atau deskripsi foto yang kamu ambil."></textarea></div>
-            <div class="pb-row"><label class="pb-label" style="color:#14532D;">5. Apa yang berubah setelah aksi?</label><textarea class="my-textarea" id="actionChange" placeholder="Apa perubahan yang kamu lihat? Apakah aksimu berhasil? Apa yang belum berhasil?"></textarea></div>
-            <div class="pb-row"><label class="pb-label" style="color:#14532D;">6. Langkah berikutnya</label><textarea class="my-textarea" id="actionNext" placeholder="Apa yang akan kamu pertahankan, perbaiki, atau ajak orang lain lakukan?"></textarea></div>
+            <div class="pb-row">
+              <label class="pb-label" for="actionEvidence">4. Bukti tindakan</label>
+              <textarea class="my-textarea" id="actionEvidence" oninput="autoResizeCreateField(this)" placeholder="Tuliskan bukti: catatan sebelum-sesudah, jumlah sampah yang berkurang, tanda tangan guru/orang tua, atau deskripsi foto yang kamu ambil."></textarea>
+              <div class="action-evidence-toolbar">
+                <label class="action-attach-btn" for="actionEvidenceFileInput">
+                  <input type="file" id="actionEvidenceFileInput" class="create-upload-input" accept=".png,.PNG,.jpg,.JPG,.jpeg,.JPEG,.gif,.GIF,.webp,.WEBP,.pdf,.PDF,image/png,image/jpeg,image/gif,image/webp,application/pdf" onchange="handleActionEvidenceFileSelected(this)">
+                  <span>📎 Lampirkan Bukti (Gambar / PDF · Maks 2 MB)</span>
+                </label>
+                <button type="button" id="downloadActionEvidenceBtn" class="create-download-btn" onclick="downloadActionEvidenceFile()" style="display:none;">
+                  ⬇️ Unduh Bukti
+                </button>
+                <button type="button" id="removeActionEvidenceBtn" class="create-upload-clear-btn" onclick="clearActionEvidenceSelection()" style="display:none;">
+                  🗑️ Hapus Lampiran
+                </button>
+                <span id="actionEvidenceUploadStatus" class="create-partb-msg" role="status" aria-live="polite"></span>
+              </div>
+              <div id="actionEvidencePreview" class="action-evidence-preview" style="display:none;"></div>
+            </div>
+            <div class="pb-row"><label class="pb-label" for="actionChange">5. Apa yang berubah setelah aksi?</label><textarea class="my-textarea" id="actionChange" oninput="autoResizeCreateField(this)" placeholder="Apa perubahan yang kamu lihat? Apakah aksimu berhasil? Apa yang belum berhasil?"></textarea></div>
+            <div class="pb-row"><label class="pb-label" for="actionNext">6. Langkah berikutnya</label><textarea class="my-textarea" id="actionNext" oninput="autoResizeCreateField(this)" placeholder="Apa yang akan kamu pertahankan, perbaiki, atau ajak orang lain lakukan?"></textarea></div>
             <div class="create-partb-actions">
-              <button type="button" id="saveCreateActionBtn" class="btn" style="background:#15803D;color:#fff;" onclick="saveEcoAction()">✅ Simpan Proyek Aksiku</button>
+              <button type="button" id="saveCreateActionBtn" class="btn create-save-btn-green" onclick="saveEcoAction()">✅ Simpan Proyek Aksiku</button>
               <button type="button" id="downloadCreateActionBtn" class="create-download-btn" onclick="downloadCreateArtifact('action')">📄 Unduh Flyer (PDF)</button>
               <span id="createActionStatus" class="create-partb-msg" role="status" aria-live="polite"></span>
             </div>
-            <div id="actionFeedback" style="display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:#DCFCE7;color:#14532D;font-size:.84rem;font-weight:700;"></div>
+            <div id="actionFeedback" class="create-action-feedback"></div>
           </div>
         </div>
       </div>
@@ -1022,7 +1093,8 @@
 </div><!-- /main -->
 
 <footer id="ecoLegacyFooter" style="text-align:center;padding:18px 24px;color:var(--text3);font-size:.72rem;line-height:1.7;">
-  🌿 EcoMedia RADEC · Pembelajaran Perubahan Iklim untuk Siswa Kelas V SD
+  <div>🌿 EcoMedia RADEC · Pembelajaran Perubahan Iklim untuk Siswa Kelas V SD</div>
+  <div class="eco-owner-credit">oleh Fona Fauziana, S. Pd, M.Pd - Universitas Pendidikan Indonesia</div>
 </footer>
 
 <!-- ══════════ MODAL DIALOG UBAH PROFIL SISWA ══════════ -->
@@ -1616,6 +1688,15 @@
       </button>
     </div>
 
+  </div>
+</div>
+
+<!-- Modal Full Screen Preview Gambar Bukti Tindakan -->
+<div id="createImageLightbox" class="create-image-lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Gambar Penuh" onclick="if(event.target===this)closeCreateImageLightbox()" style="display:none;">
+  <button type="button" class="create-lightbox-close" onclick="closeCreateImageLightbox()" aria-label="Tutup pratinjau">✕ Tutup</button>
+  <div class="create-lightbox-body">
+    <img id="createImageLightboxImg" class="create-lightbox-img" src="" alt="Pratinjau gambar bukti tindakan">
+    <div id="createImageLightboxCaption" class="create-lightbox-caption"></div>
   </div>
 </div>
 
