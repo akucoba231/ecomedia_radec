@@ -219,7 +219,12 @@
   position:relative;
   min-height:100vh;
   overflow:hidden;
-  background:linear-gradient(90deg,#dff2e2 0%, #eef6f6 38%, #dff0ff 100%);
+  background:
+    var(--eco-botanical-pattern) 0 0 / 180px 180px repeat,
+    radial-gradient(circle at 8% 10%, rgba(16, 185, 129, 0.24), transparent 40%),
+    radial-gradient(circle at 92% 18%, rgba(14, 165, 233, 0.22), transparent 42%),
+    radial-gradient(circle at 18% 78%, rgba(250, 204, 21, 0.18), transparent 44%),
+    linear-gradient(90deg, #dff5e6 0%, #eaf6fb 42%, #e1f2ff 100%);
 }
 .eco-opening-scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .eco-cloud{
@@ -469,7 +474,12 @@
    ═══════════════════════════════════════════════════ */
 #ecoHome.eco-orientation{
   min-height:100vh;
-  background:linear-gradient(180deg,#FFFDF7 0%,#F4FBF6 100%);
+  background:
+    var(--eco-botanical-pattern) 0 0 / 180px 180px repeat,
+    radial-gradient(circle at 12% 30%, rgba(16, 185, 129, 0.20), transparent 42%),
+    radial-gradient(circle at 90% 50%, rgba(14, 165, 233, 0.18), transparent 44%),
+    radial-gradient(circle at 20% 88%, rgba(245, 158, 11, 0.16), transparent 44%),
+    linear-gradient(180deg, #E6FAEE 0%, #ECF7FF 52%, #FFFBEB 100%);
   padding:0 0 64px;
 }
 .eco-home-shell{
