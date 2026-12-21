@@ -131,6 +131,7 @@ function goStep(n) {
   if (typeof buildTracker === 'function') buildTracker();
   if (typeof ecoSaveProgress === 'function') ecoSaveProgress();
   if (typeof ecoOnStep === 'function') ecoOnStep(currentStep);
+  if (typeof syncEcoMainNavChrome === 'function') syncEcoMainNavChrome();
 }
 
 function showFinish() {
@@ -163,6 +164,7 @@ function showFinish() {
   if (typeof ecoSaveProgress === 'function') ecoSaveProgress();
   if (typeof buildTracker === 'function') buildTracker();
   if (typeof ecoOnStep === 'function') ecoOnStep(5);
+  if (typeof syncEcoMainNavChrome === 'function') syncEcoMainNavChrome();
   if (typeof finishRenderMedals === 'function') finishRenderMedals();
   else if (typeof window !== 'undefined' && typeof window.finishRenderMedals === 'function') window.finishRenderMedals();
   if (typeof initLearningReportStage === 'function') setTimeout(initLearningReportStage, 0);
@@ -181,9 +183,13 @@ function ecoHideLearning() {
     'ecoLearningMain',
     'ecoLegacyFooter',
     'ecoGlobalNav',
-    'ecoPersonalGreet'
+    'ecoPersonalGreet',
+    'ecoBottomNav'
   ];
   elements.forEach(id => document.getElementById(id)?.classList.add('eco-hidden'));
+  if (typeof document !== 'undefined' && document.body) {
+    document.body.classList.remove('eco-in-learning');
+  }
 }
 
 function ecoShowLearning() {
@@ -193,9 +199,108 @@ function ecoShowLearning() {
     'ecoLearningMain',
     'ecoLegacyFooter',
     'ecoGlobalNav',
-    'ecoPersonalGreet'
+    'ecoPersonalGreet',
+    'ecoBottomNav'
   ];
   elements.forEach(id => document.getElementById(id)?.classList.remove('eco-hidden'));
+  if (typeof document !== 'undefined' && document.body) {
+    document.body.classList.add('eco-in-learning');
+  }
+  if (typeof syncEcoMainNavChrome === 'function') syncEcoMainNavChrome();
+}
+
+const ECO_STAGE_PILL_LABELS = [
+  '📖 READ',
+  '✏️ ANSWER',
+  '💬 DISCUSS',
+  '🗣️ EXPLAIN',
+  '🎨 CREATE',
+  '🏆 EVALUASI'
+];
+
+function hasEcoModalOpen() {
+  if (typeof document === 'undefined') return false;
+  const modalIds = [
+    'ecoEditProfileModal',
+    'ecoConfirmClassModal',
+    'ecoCloseReadModal',
+    'ecoTantanganModal',
+    'discussGroupModal',
+    'explainGroupModal',
+    'ecoLoadingOverlay',
+    'createImageLightbox'
+  ];
+  return modalIds.some(id => {
+    const el = document.getElementById(id);
+    if (!el) return false;
+    if (el.classList.contains('active') || el.classList.contains('show')) return true;
+    if (id === 'createImageLightbox' && el.style && el.style.display && el.style.display !== 'none') return true;
+    return false;
+  });
+}
+
+function syncEcoMainNavChrome() {
+  if (typeof document === 'undefined') return;
+  const mainEl = document.getElementById('ecoLearningMain');
+  const inLearning = Boolean(mainEl && !mainEl.classList.contains('eco-hidden'));
+  const step = Number.isInteger(currentStep) ? currentStep : 0;
+
+  if (document.body) {
+    document.body.classList.toggle('eco-in-learning', inLearning);
+    document.body.setAttribute('data-stage', String(step));
+  }
+
+  const topPill = document.getElementById('ecoTopStagePill');
+  if (topPill) {
+    topPill.textContent = ECO_STAGE_PILL_LABELS[step] || ECO_STAGE_PILL_LABELS[0];
+  }
+
+  const bottomNav = document.getElementById('ecoBottomNav');
+  if (bottomNav) {
+    bottomNav.classList.toggle('eco-hidden', !inLearning);
+    bottomNav.classList.toggle('eco-modal-hide', hasEcoModalOpen());
+
+    const completed = getRouterCompletedSet();
+    const checkAllowed = (typeof isStageAllowed === 'function')
+      ? isStageAllowed
+      : ((typeof window !== 'undefined' && typeof window.isStageAllowed === 'function') ? window.isStageAllowed : null);
+
+    bottomNav.querySelectorAll('.eco-bnav-btn').forEach(btn => {
+      const idx = parseInt(btn.getAttribute('data-eco-bnav-step') || '0', 10);
+      const isLocked = checkAllowed ? !checkAllowed(idx) : false;
+      const isDone = Boolean(completed && completed.has(idx));
+      btn.classList.toggle('active', idx === step);
+      btn.classList.toggle('done', isDone && !isLocked);
+      btn.classList.toggle('locked', isLocked);
+      btn.setAttribute('aria-current', idx === step ? 'page' : 'false');
+    });
+  }
+}
+
+if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
+  const initEcoNavChromeObserver = () => {
+    syncEcoMainNavChrome();
+    const obs = new MutationObserver(() => syncEcoMainNavChrome());
+    [
+      'ecoLearningMain',
+      'ecoEditProfileModal',
+      'ecoConfirmClassModal',
+      'ecoCloseReadModal',
+      'ecoTantanganModal',
+      'discussGroupModal',
+      'explainGroupModal',
+      'ecoLoadingOverlay',
+      'createImageLightbox'
+    ].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'aria-hidden'] });
+    });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEcoNavChromeObserver);
+  } else {
+    initEcoNavChromeObserver();
+  }
 }
 
 function ecoBackToOpening() {
@@ -367,6 +472,7 @@ if (typeof window !== 'undefined') {
   window.flowShowStudentMenu = flowShowStudentMenu;
   window.flowOpenEvaluation = flowOpenEvaluation;
   window.renderAdventureMap = renderAdventureMap;
+  window.syncEcoMainNavChrome = syncEcoMainNavChrome;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
