@@ -300,6 +300,7 @@
 <!-- ══════════ GLOBAL LEARNING NAV ══════════ -->
 <nav id="ecoGlobalNav" class="eco-hidden" aria-label="Navigasi utama pembelajaran">
   <div class="eco-nav-inner">
+    <span id="ecoTopStagePill" class="eco-top-stage-pill" aria-live="polite">📖 READ</span>
     <button class="eco-nav-home" onclick="ecoShowHome()">🧭 Panduan &amp; Tujuan</button>
     <button class="eco-nav-map" onclick="ecoShowMap()">🗺️ Peta RADEC</button>
     <button class="eco-nav-step" style="--nc:var(--c-read)" onclick="goStep(0)">📖 Read</button>
@@ -1096,6 +1097,30 @@
   <div>🌿 EcoMedia RADEC · Pembelajaran Perubahan Iklim untuk Siswa Kelas V SD</div>
   <div class="eco-owner-credit">oleh Fona Fauziana, S. Pd, M.Pd - Universitas Pendidikan Indonesia</div>
 </footer>
+
+<!-- Bottom Navigation Bar Mobile (5 Tahap RADEC — Zona Jempol) -->
+<nav id="ecoBottomNav" class="eco-bottom-nav eco-hidden" aria-label="Navigasi Tahap RADEC Mobile">
+  <button type="button" class="eco-bnav-btn active" data-eco-bnav-step="0" style="--bc:#0284C7" onclick="goStep(0)">
+    <span class="eco-bnav-ico" aria-hidden="true">📖</span>
+    <span class="eco-bnav-lbl">Read</span>
+  </button>
+  <button type="button" class="eco-bnav-btn" data-eco-bnav-step="1" style="--bc:#7C3AED" onclick="goStep(1)">
+    <span class="eco-bnav-ico" aria-hidden="true">✏️</span>
+    <span class="eco-bnav-lbl">Answer</span>
+  </button>
+  <button type="button" class="eco-bnav-btn" data-eco-bnav-step="2" style="--bc:#D97706" onclick="goStep(2)">
+    <span class="eco-bnav-ico" aria-hidden="true">💬</span>
+    <span class="eco-bnav-lbl">Discuss</span>
+  </button>
+  <button type="button" class="eco-bnav-btn" data-eco-bnav-step="3" style="--bc:#059669" onclick="goStep(3)">
+    <span class="eco-bnav-ico" aria-hidden="true">🗣️</span>
+    <span class="eco-bnav-lbl">Explain</span>
+  </button>
+  <button type="button" class="eco-bnav-btn" data-eco-bnav-step="4" style="--bc:#E11D48" onclick="goStep(4)">
+    <span class="eco-bnav-ico" aria-hidden="true">🎨</span>
+    <span class="eco-bnav-lbl">Create</span>
+  </button>
+</nav>
 
 <!-- ══════════ MODAL DIALOG UBAH PROFIL SISWA ══════════ -->
 <div id="ecoEditProfileModal" class="eco-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
