@@ -38,6 +38,86 @@
   --touch-min: 3rem;     /* 48px */
   --touch-lg:  3.5rem;   /* 56px */
   --btn-gap:   0.75rem;  /* 12px */
+
+  /* Token Aksen Background Dinamis per Tahap RADEC */
+  --stage-accent: var(--c-read);
+  --stage-dark:   var(--c-read-d);
+  --stage-tint:   var(--c-read-l);
+  --stage-orb1:   rgba(14, 165, 233, 0.22);
+  --stage-orb2:   rgba(45, 212, 191, 0.16);
+  --stage-orb3:   rgba(56, 189, 248, 0.12);
+  --stage-bg1:    #E5F4FF;
+  --stage-bg2:    #EFF9FF;
+  --stage-bg3:    #F2FDF8;
+  --eco-botanical-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M36 52 L24 72 H48 Z' fill='%2315803D' fill-opacity='0.24'/%3E%3Cpath d='M36 42 L26 58 H46 Z' fill='%2316A34A' fill-opacity='0.28'/%3E%3Cpath d='M36 72 V82' stroke='%2314532D' stroke-opacity='0.34' stroke-width='2.8'/%3E%3Cpath d='M126 30 C138 24 150 32 146 46 C134 50 122 42 126 30 Z' fill='%2310B981' fill-opacity='0.28'/%3E%3Cpath d='M127 45 L144 32' stroke='%23047857' stroke-opacity='0.34' stroke-width='1.6'/%3E%3Ccircle cx='138' cy='124' r='13' fill='%230D9488' fill-opacity='0.22'/%3E%3Ccircle cx='128' cy='129' r='9' fill='%2316A34A' fill-opacity='0.24'/%3E%3Ccircle cx='148' cy='130' r='8' fill='%2322C55E' fill-opacity='0.22'/%3E%3Cpath d='M138 135 V150' stroke='%2314532D' stroke-opacity='0.34' stroke-width='2.8'/%3E%3Cpath d='M44 134 C56 126 68 134 62 148 C50 152 38 144 44 134 Z' fill='%2316A34A' fill-opacity='0.26'/%3E%3Cpath d='M45 147 L60 135' stroke='%2315803D' stroke-opacity='0.34' stroke-width='1.6'/%3E%3Cpath d='M92 98 V84' stroke='%23059669' stroke-opacity='0.32' stroke-width='2'/%3E%3Cpath d='M92 86 C85 80 80 82 82 88 C86 90 90 88 92 86 Z' fill='%2322C55E' fill-opacity='0.28'/%3E%3Cpath d='M92 85 C99 78 105 80 102 87 C98 89 94 87 92 85 Z' fill='%2310B981' fill-opacity='0.28'/%3E%3Cpath d='M86 24 C92 18 100 20 97 28 C91 30 85 28 86 24 Z' fill='%23059669' fill-opacity='0.24'/%3E%3Ccircle cx='22' cy='112' r='2.8' fill='%230284C7' fill-opacity='0.24'/%3E%3Ccircle cx='164' cy='76' r='2.8' fill='%2316A34A' fill-opacity='0.26'/%3E%3Ccircle cx='96' cy='162' r='2.5' fill='%230D9488' fill-opacity='0.24'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body[data-stage="0"] {
+  --stage-accent: var(--c-read);
+  --stage-dark:   var(--c-read-d);
+  --stage-tint:   var(--c-read-l);
+  --stage-orb1:   rgba(14, 165, 233, 0.24);
+  --stage-orb2:   rgba(45, 212, 191, 0.18);
+  --stage-orb3:   rgba(56, 189, 248, 0.14);
+  --stage-bg1:    #E5F4FF;
+  --stage-bg2:    #EFF9FF;
+  --stage-bg3:    #F2FDF8;
+  --eco-botanical-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M36 52 L24 72 H48 Z' fill='%2315803D' fill-opacity='0.24'/%3E%3Cpath d='M36 42 L26 58 H46 Z' fill='%2316A34A' fill-opacity='0.28'/%3E%3Cpath d='M36 72 V82' stroke='%2314532D' stroke-opacity='0.34' stroke-width='2.8'/%3E%3Cpath d='M126 30 C138 24 150 32 146 46 C134 50 122 42 126 30 Z' fill='%2310B981' fill-opacity='0.28'/%3E%3Cpath d='M127 45 L144 32' stroke='%23047857' stroke-opacity='0.34' stroke-width='1.6'/%3E%3Ccircle cx='138' cy='124' r='13' fill='%230D9488' fill-opacity='0.22'/%3E%3Ccircle cx='128' cy='129' r='9' fill='%2316A34A' fill-opacity='0.24'/%3E%3Ccircle cx='148' cy='130' r='8' fill='%2322C55E' fill-opacity='0.22'/%3E%3Cpath d='M138 135 V150' stroke='%2314532D' stroke-opacity='0.34' stroke-width='2.8'/%3E%3Cpath d='M44 134 C56 126 68 134 62 148 C50 152 38 144 44 134 Z' fill='%2316A34A' fill-opacity='0.26'/%3E%3Cpath d='M45 147 L60 135' stroke='%2315803D' stroke-opacity='0.34' stroke-width='1.6'/%3E%3Cpath d='M92 98 V84' stroke='%23059669' stroke-opacity='0.32' stroke-width='2'/%3E%3Cpath d='M92 86 C85 80 80 82 82 88 C86 90 90 88 92 86 Z' fill='%2322C55E' fill-opacity='0.28'/%3E%3Cpath d='M92 85 C99 78 105 80 102 87 C98 89 94 87 92 85 Z' fill='%2310B981' fill-opacity='0.28'/%3E%3Cpath d='M86 24 C92 18 100 20 97 28 C91 30 85 28 86 24 Z' fill='%23059669' fill-opacity='0.24'/%3E%3Ccircle cx='22' cy='112' r='2.8' fill='%230284C7' fill-opacity='0.24'/%3E%3Ccircle cx='164' cy='76' r='2.8' fill='%2316A34A' fill-opacity='0.26'/%3E%3Ccircle cx='96' cy='162' r='2.5' fill='%230D9488' fill-opacity='0.24'/%3E%3C/g%3E%3C/svg%3E");
+}
+body[data-stage="1"] {
+  --stage-accent: var(--c-answer);
+  --stage-dark:   var(--c-answer-d);
+  --stage-tint:   var(--c-answer-l);
+  --stage-orb1:   rgba(139, 92, 246, 0.22);
+  --stage-orb2:   rgba(59, 130, 246, 0.16);
+  --stage-orb3:   rgba(236, 72, 153, 0.10);
+  --stage-bg1:    #F2EBFF;
+  --stage-bg2:    #F6F3FF;
+  --stage-bg3:    #EFF6FF;
+}
+body[data-stage="2"] {
+  --stage-accent: var(--c-discuss);
+  --stage-dark:   var(--c-discuss-d);
+  --stage-tint:   var(--c-discuss-l);
+  --stage-orb1:   rgba(245, 158, 11, 0.24);
+  --stage-orb2:   rgba(251, 146, 60, 0.18);
+  --stage-orb3:   rgba(34, 197, 94, 0.10);
+  --stage-bg1:    #FFF3D6;
+  --stage-bg2:    #FFF8EA;
+  --stage-bg3:    #FEFCE8;
+}
+body[data-stage="3"] {
+  --stage-accent: var(--c-explain);
+  --stage-dark:   var(--c-explain-d);
+  --stage-tint:   var(--c-explain-l);
+  --stage-orb1:   rgba(16, 185, 129, 0.24);
+  --stage-orb2:   rgba(20, 184, 166, 0.18);
+  --stage-orb3:   rgba(56, 189, 248, 0.12);
+  --stage-bg1:    #E2FAEE;
+  --stage-bg2:    #EEFCF5;
+  --stage-bg3:    #EFF9FF;
+}
+body[data-stage="4"] {
+  --stage-accent: var(--c-create);
+  --stage-dark:   var(--c-create-d);
+  --stage-tint:   var(--c-create-l);
+  --stage-orb1:   rgba(244, 63, 94, 0.20);
+  --stage-orb2:   rgba(251, 191, 36, 0.18);
+  --stage-orb3:   rgba(168, 85, 247, 0.10);
+  --stage-bg1:    #FFEAF0;
+  --stage-bg2:    #FFF4F6;
+  --stage-bg3:    #FFF9EB;
+}
+body[data-stage="5"] {
+  --stage-accent: #15803D;
+  --stage-dark:   #14532D;
+  --stage-tint:   #DCFCE7;
+  --stage-orb1:   rgba(34, 197, 94, 0.24);
+  --stage-orb2:   rgba(234, 179, 8, 0.20);
+  --stage-orb3:   rgba(14, 165, 233, 0.12);
+  --stage-bg1:    #E3FCE9;
+  --stage-bg2:    #FEFCE8;
+  --stage-bg3:    #EFF9FF;
 }
 @media (min-width: 768px) {
   :root {
@@ -50,10 +130,17 @@ body {
   font-family: 'Nunito', 'Quicksand', sans-serif;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  background: var(--bg);
+  background:
+    var(--eco-botanical-pattern) 0 0 / 180px 180px repeat,
+    radial-gradient(circle at 10% 10%, var(--stage-orb1), transparent 44%),
+    radial-gradient(circle at 92% 28%, var(--stage-orb2), transparent 46%),
+    radial-gradient(circle at 16% 78%, var(--stage-orb3), transparent 48%),
+    linear-gradient(180deg, var(--stage-bg1) 0%, var(--stage-bg2) 48%, var(--stage-bg3) 100%);
+  background-attachment: fixed;
   color: var(--text);
   min-height: 100vh;
   overflow-x: hidden;
+  transition: background 0.35s ease;
 }
 
 /* ═══════════════════════════════════
@@ -69,9 +156,31 @@ body.eco-locked { overflow-x:hidden; overflow-y: auto;}
 .eco-screen{
   min-height:100vh; width:100%; position:relative; overflow:hidden;
   background:
-    radial-gradient(circle at 8% 12%, rgba(120,230,160,.24), transparent 24%),
-    radial-gradient(circle at 92% 18%, rgba(75,184,232,.22), transparent 27%),
-    linear-gradient(145deg,#f4fff7 0%,#edf9ff 54%,#fffdf7 100%);
+    var(--eco-botanical-pattern) 0 0 / 180px 180px repeat,
+    radial-gradient(circle at 8% 10%, rgba(16, 185, 129, 0.26), transparent 40%),
+    radial-gradient(circle at 92% 18%, rgba(14, 165, 233, 0.24), transparent 42%),
+    radial-gradient(circle at 18% 76%, rgba(250, 204, 21, 0.20), transparent 44%),
+    radial-gradient(circle at 88% 88%, rgba(139, 92, 246, 0.12), transparent 40%),
+    linear-gradient(155deg, #DFF7E9 0%, #E3F2FF 52%, #FFF9E6 100%);
+}
+#ecoHome.eco-orientation {
+  background:
+    var(--eco-botanical-pattern) 0 0 / 180px 180px repeat,
+    radial-gradient(circle at 12% 30%, rgba(16, 185, 129, 0.20), transparent 42%),
+    radial-gradient(circle at 90% 50%, rgba(14, 165, 233, 0.18), transparent 44%),
+    radial-gradient(circle at 20% 88%, rgba(245, 158, 11, 0.16), transparent 44%),
+    linear-gradient(180deg, #E6FAEE 0%, #ECF7FF 52%, #FFFBEB 100%);
+}
+#ecoMap {
+  background:
+    var(--eco-botanical-pattern) 0 0 / 180px 180px repeat,
+    radial-gradient(circle at 86% 24%, rgba(14, 165, 233, 0.20), transparent 44%),
+    radial-gradient(circle at 12% 54%, rgba(16, 185, 129, 0.18), transparent 44%),
+    radial-gradient(circle at 84% 84%, rgba(245, 158, 11, 0.16), transparent 44%),
+    linear-gradient(180deg, #E3F3FF 0%, #EAFCF3 54%, #FFFBEB 100%);
+}
+body.eco-in-learning .card {
+  border-top: 4px solid color-mix(in srgb, var(--stage-accent) 72%, #FFFFFF);
 }
 #ecoLegacyFooter {
   font-size: 1rem !important;
